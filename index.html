@@ -1,96 +1,87 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#fff7fa"><meta name="description" content="Explore RoseMmoon virtual size models and compare clothing measurements.">
-<title>RoseMmoon | Virtual Size Studio</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fff7fa">
+<meta name="description" content="Find your RoseMmoon clothing size using your height and weight.">
+<title>RoseMmoon | Find My Size</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
-:root{--pink:#d98ca9;--deep:#8f4e69;--ink:#30242a;--muted:#8d7b83;--gold:#b89a62;--cream:#fffaf8;--line:#f0e1e7}
-*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:'DM Sans',sans-serif}button,select{font:inherit}.topline{height:4px;background:linear-gradient(90deg,#d98ca9,#e8cda5,#d98ca9)}header{max-width:1180px;margin:auto;padding:23px 5%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{font-family:'Playfair Display',serif;font-size:27px;letter-spacing:.4px;color:var(--deep)}.brand small{display:block;font:10px 'DM Sans';letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-top:2px}.tag{font-size:12px;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase}.wrap{max-width:1180px;margin:auto;padding:48px 5% 70px}.intro{text-align:center;margin-bottom:35px}.eyebrow{font-size:11px;letter-spacing:2.5px;color:var(--gold);text-transform:uppercase;font-weight:700}.intro h1{font:clamp(34px,5vw,52px) 'Playfair Display',serif;font-weight:500;margin:12px 0}.intro p{color:var(--muted);max-width:570px;margin:0 auto;line-height:1.7;font-size:14px}.studio{display:grid;grid-template-columns:1.02fr .98fr;gap:22px;align-items:stretch}.panel{background:white;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 12px 35px #75465b0b}.model-panel{padding:24px;display:flex;flex-direction:column;min-height:600px}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.panel-head h2{font:22px 'Playfair Display';font-weight:500;margin:0}.small-label{font-size:10px;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase}.model-stage{margin:20px 0 16px;flex:1;min-height:365px;border-radius:15px;background:radial-gradient(ellipse at 50% 38%,#fff 0,#fff5f8 63%,#fdf0f4 100%);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}.model-stage:before{content:"";position:absolute;bottom:26px;width:190px;height:16px;background:#e6cbd4;filter:blur(12px);border-radius:50%}.model-svg{height:355px;width:230px;position:relative;z-index:1;overflow:visible}.model-svg .skin{fill:#c88e78}.model-svg .hair{fill:#49333a}.model-svg .garment{fill:#bd7894;stroke:#98566f;stroke-width:1.2}.model-svg .detail{fill:none;stroke:#f8dfe8;stroke-width:2}.model-svg .legs{fill:#c88e78}.model-caption{position:absolute;bottom:12px;left:0;right:0;text-align:center;color:#9b7b87;font-size:10px;letter-spacing:1.4px;text-transform:uppercase}.size-pills{display:grid;grid-template-columns:repeat(6,1fr);gap:7px}.size-btn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:12px 3px;color:#765b66;font-weight:700;font-size:13px;cursor:pointer;transition:.2s}.size-btn.active,.size-btn:hover{background:#9c5c75;color:white;border-color:#9c5c75}.right-panel{padding:26px}.size-title{font:30px 'Playfair Display';margin:7px 0 4px}.sub{font-size:13px;color:var(--muted);line-height:1.6}.measure-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:23px 0}.measure{padding:16px;border:1px solid var(--line);border-radius:13px;background:#fffdfd}.measure span{font-size:11px;color:var(--muted);display:block;margin-bottom:8px}.measure strong{font:25px 'Playfair Display';font-weight:500;color:var(--deep)}.measure em{font:11px 'DM Sans';font-style:normal;color:var(--muted);margin-left:3px}.select-row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:23px 0 14px}.select-row label{font-size:12px;color:var(--muted)}select{border:1px solid var(--line);background:white;padding:10px 32px 10px 12px;border-radius:9px;color:var(--ink);max-width:60%}.fit-note{background:#fff6f8;border:1px solid #f1dce4;border-radius:13px;padding:15px;margin-top:20px;font-size:12px;color:#765966;line-height:1.65}.fit-note b{color:var(--deep)}.compare{margin-top:25px;border-top:1px solid var(--line);padding-top:20px}.compare h3{font:19px 'Playfair Display';font-weight:500;margin:0 0 13px}.compare table{width:100%;border-collapse:collapse;font-size:12px}.compare td,.compare th{padding:10px 7px;border-bottom:1px solid #f4e9ed;text-align:left}.compare th{color:var(--muted);font-weight:500}.compare td:last-child,.compare th:last-child{text-align:right}.compare td:nth-child(2),.compare th:nth-child(2){text-align:right}.footnote{font-size:10px;color:#9c8b92;line-height:1.6;margin-top:16px}.footer{text-align:center;padding:24px;color:#9b8990;font-size:11px;border-top:1px solid var(--line)}.footer b{font-family:'Playfair Display';font-size:15px;color:var(--deep);font-weight:500}
-@media(max-width:760px){header{padding:17px 5%}.tag{display:none}.wrap{padding:35px 4% 45px}.studio{grid-template-columns:1fr}.model-panel{min-height:550px;padding:19px}.right-panel{padding:21px}.model-stage{min-height:350px}.size-btn{padding:12px 1px}.intro{margin-bottom:25px}}
+:root{--pink:#d98ca9;--deep:#8f4e69;--ink:#30242a;--muted:#887780;--gold:#b89a62;--cream:#fffaf8;--line:#f0e1e7}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,sans-serif}.topline{height:4px;background:linear-gradient(90deg,#d98ca9,#e8cda5,#d98ca9)}
+header{max-width:960px;margin:auto;padding:20px 5%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}.brand{font-family:Georgia,serif;font-size:27px;color:var(--deep)}.brand small{display:block;font:10px Arial;letter-spacing:2px;color:var(--gold);margin-top:4px}.tag{font-size:11px;color:var(--muted);letter-spacing:1px;text-transform:uppercase}
+main{max-width:760px;margin:0 auto;padding:38px 18px 60px}.intro{text-align:center;margin-bottom:25px}.eyebrow{font-size:11px;letter-spacing:2px;color:var(--gold);font-weight:bold;text-transform:uppercase}.intro h1{font:clamp(32px,7vw,46px) Georgia,serif;font-weight:normal;margin:10px 0}.intro p{color:var(--muted);font-size:14px;line-height:1.6;margin:0 auto;max-width:460px}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 10px 30px #75465b0b}.steps{display:grid;gap:18px}.step-title{font:20px Georgia,serif;margin:0 0 12px}.step-number{display:inline-grid;place-items:center;width:27px;height:27px;border-radius:50%;background:#faedf2;color:var(--deep);font: bold 13px Arial;margin-right:7px}
+select,input{width:100%;height:52px;border:1px solid #ead8e0;border-radius:12px;background:#fff;padding:0 14px;font-size:16px;color:var(--ink);outline:none}select:focus,input:focus{border-color:var(--pink);box-shadow:0 0 0 3px #d98ca922}.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field label{display:block;font-size:12px;color:var(--muted);margin:0 0 7px 2px}.hint{font-size:11px;color:var(--muted);margin:7px 2px 0;line-height:1.5}
+.primary{width:100%;height:54px;border:0;border-radius:13px;background:var(--deep);color:white;font-weight:bold;font-size:16px;cursor:pointer}.primary:active{transform:scale(.99)}
+.result{display:none;text-align:center;background:#fff5f8;border:1px solid #efd9e2;border-radius:16px;padding:20px;margin-top:18px}.result.show{display:block}.result small{font-size:11px;letter-spacing:1.5px;color:var(--muted);font-weight:bold}.size{font:64px Georgia,serif;color:var(--deep);line-height:1.15;margin:8px 0}.result p{font-size:13px;color:#765966;line-height:1.6;margin:6px 0}.result .secondary{font-weight:bold;color:var(--deep)}
+.tip{background:#fffaf1;border:1px solid #efe4cc;border-radius:12px;padding:13px;font-size:12px;color:#78684b;line-height:1.6;margin-top:15px}.reset{border:0;background:none;color:var(--deep);font-weight:bold;text-decoration:underline;padding:12px;cursor:pointer}
+footer{text-align:center;border-top:1px solid var(--line);padding:22px;color:#9b8990;font-size:11px}footer b{font:16px Georgia,serif;color:var(--deep)}
+@media(max-width:480px){header{padding:16px 5%}.tag{display:none}main{padding:29px 14px 45px}.card{padding:18px}.field-grid{gap:9px}.field label{font-size:11px}}
 </style>
 </head>
-<body><div class="topline"></div>
-<header><div class="brand">RoseMmoon<small>Let Your Beauty Speak</small></div><div class="tag">Virtual Size Studio</div></header>
-<main class="wrap">
-<section class="intro"><div class="eyebrow">Find your fit</div><h1>Meet your size model.</h1><p>Choose a model size and explore sample body measurements before shopping. See how the model shape changes from XS to XXL.</p></section>
-<section class="studio">
-<div class="panel model-panel">
- <div class="panel-head"><h2>Virtual model</h2><span class="small-label">Front view · illustration</span></div>
- <div class="model-stage">
-  <svg class="model-svg" viewBox="0 0 240 390" role="img" aria-label="Illustrated female fashion model wearing a pink outfit">
-   <path class="hair" d="M91 43 Q91 8 121 8 Q154 8 155 45 L151 91 Q144 109 139 111 L101 108 Q88 92 88 66Z"/>
-   <ellipse class="skin" cx="121" cy="55" rx="24" ry="31"/>
-   <path class="hair" d="M97 48 Q94 13 122 14 Q150 13 147 48 Q139 28 122 28 Q105 29 97 48Z"/>
-   <path class="skin" d="M111 82 L131 82 L134 109 L108 109Z"/>
-   <path class="skin" d="M100 105 Q86 109 79 127 L61 193 Q58 205 67 209 Q76 212 81 199 L101 150 L105 210 L137 210 L142 150 L162 199 Q168 212 177 208 Q185 204 180 192 L162 127 Q155 109 141 105Z"/>
-   <path id="bodyTorso" class="skin" d="M103 105 Q88 111 91 142 L99 181 Q102 197 92 222 L150 222 Q140 197 143 181 L151 142 Q154 111 139 105Z"/>
-   <path id="dressShape" class="garment" d="M103 107 Q88 112 91 142 L99 181 Q103 197 92 222 L150 222 Q139 197 143 181 L151 142 Q154 112 139 107 L133 105 L109 105Z"/>
-   <path class="detail" d="M109 108 Q121 121 133 108 M121 119 L121 215"/>
-   <path class="legs" d="M96 220 Q121 225 146 220 L143 294 L137 366 Q133 375 124 372 L119 291 L113 372 Q102 377 98 366 L99 294Z"/>
-   <path class="skin" d="M98 363 Q105 367 115 364 L114 379 L87 382 Q82 379 89 374Z M125 364 Q135 368 143 363 L153 376 Q156 381 148 382 L121 379Z"/>
-  </svg>
-  <div class="model-caption" id="modelCaption">Size M · sample model</div>
+<body>
+<div class="topline"></div>
+<header><div class="brand">RoseMmoon<small>LET YOUR BEAUTY SPEAK</small></div><div class="tag">Size finder</div></header>
+<main>
+<section class="intro"><div class="eyebrow">Easy size guide</div><h1>Find your size</h1><p>Just choose your clothes, enter your height and weight, and we’ll suggest a size.</p></section>
+<section class="card">
+ <div class="steps">
+  <div>
+   <h2 class="step-title"><span class="step-number">1</span>What are you buying?</h2>
+   <select id="product" aria-label="Choose clothing type">
+    <option value="top">Top / T-shirt</option><option value="dress">Dress</option><option value="jeans">Jeans / Trousers</option><option value="set">Two-piece set</option>
+   </select>
+   <p class="hint">Choose the item you want to buy.</p>
+  </div>
+  <div>
+   <h2 class="step-title"><span class="step-number">2</span>Tell us your measurements</h2>
+   <div class="field-grid">
+    <div class="field"><label for="height">Your height (cm)</label><input id="height" type="number" inputmode="numeric" min="130" max="210" placeholder="Example: 165"></div>
+    <div class="field"><label for="weight">Your weight (kg)</label><input id="weight" type="number" inputmode="decimal" min="30" max="180" step="0.1" placeholder="Example: 55"></div>
+   </div>
+   <p class="hint">Tip: Stand straight and enter your height in centimetres and weight in kilograms.</p>
+  </div>
+  <button class="primary" id="find">Find my size</button>
  </div>
- <div class="small-label" style="margin-bottom:10px">Select model size</div>
- <div class="size-pills" id="sizePills">
-  <button class="size-btn" data-size="XS">XS</button><button class="size-btn" data-size="S">S</button><button class="size-btn active" data-size="M">M</button><button class="size-btn" data-size="L">L</button><button class="size-btn" data-size="XL">XL</button><button class="size-btn" data-size="XXL">XXL</button>
+ <div class="result" id="result" aria-live="polite">
+  <small>YOUR SUGGESTED SIZE</small><div class="size" id="size">M</div>
+  <p id="explain">This is a starting suggestion.</p>
+  <p class="secondary" id="productName"></p>
+  <button class="reset" id="again">Check again</button>
  </div>
-</div>
-<div class="panel right-panel">
- <div class="small-label">Selected model</div><div class="size-title" id="sizeTitle">Medium (M)</div><div class="sub" id="sizeDesc">A sample medium fit model. Measurements are shown in centimetres.</div>
- <div class="measure-grid">
-  <div class="measure"><span>Height</span><strong id="height">165</strong><em>cm</em></div>
-  <div class="measure"><span>Bust</span><strong id="bust">88</strong><em>cm</em></div>
-  <div class="measure"><span>Waist</span><strong id="waist">70</strong><em>cm</em></div>
-  <div class="measure"><span>Hips</span><strong id="hips">96</strong><em>cm</em></div>
- </div>
- <div class="select-row"><label for="garment">Preview outfit</label><select id="garment"><option value="dress">Dress</option><option value="top">Top</option><option value="jeans">Top + jeans</option></select></div>
- <div class="fit-note"><b>How to use:</b> Choose the model size closest to your measurements, then compare it with the size chart on the product page. Clothing fit also depends on the garment's own measurements, fabric and cut.</div>
- <div class="compare"><h3>All model measurements</h3>
- <table><thead><tr><th>Model</th><th>Height</th><th>Bust</th><th>Waist</th><th>Hips</th></tr></thead><tbody id="chartRows"></tbody></table>
- </div>
- <p class="footnote">Important: These are starter sample measurements for the website demo, not official RoseMmoon size standards. Replace them with measurements from your actual fit models and garment size chart before customers use them to order.</p>
-</div>
+ <div class="tip"><b>Please remember:</b> This is an estimate, not a promise of perfect fit. Ready-made clothes can be different from one supplier to another. Always check the size information on that product before ordering.</div>
 </section>
 </main>
-<footer class="footer"><b>RoseMmoon Fashion</b><br>Let Your Beauty Speak · Virtual Size Studio</footer>
+<footer><b>RoseMmoon Fashion</b><br>Let Your Beauty Speak</footer>
 <script>
-const sizes=[
- {id:'XS',name:'Extra Small',h:160,b:_label(78),w:60,hip:86,shape:.88},
- {id:'S',name:'Small',h:163,b:82,w:64,hip:90,shape:.94},
- {id:'M',name:'Medium',h:165,b:88,w:70,hip:96,shape:1},
- {id:'L',name:'Large',h:167,b:94,w:76,hip:102,shape:1.07},
- {id:'XL',name:'Extra Large',h:169,b:102,w:84,hip:110,shape:1.15},
- {id:'XXL',name:'Double Extra Large',h:170,b:110,w:92,hip:118,shape:1.23}
-];
-function _label(n){return n}
-let selected='M';
 const $=id=>document.getElementById(id);
-function render(){
- const s=sizes.find(x=>x.id===selected);
- $('sizeTitle').textContent=s.name+' ('+s.id+')';
- $('sizeDesc').textContent='A sample '+s.name.toLowerCase()+' fit model. Measurements are shown in centimetres.';
- $('height').textContent=s.h;$('bust').textContent=s.b;$('waist').textContent=s.w;$('hips').textContent=s.hip;
- $('modelCaption').textContent='Size '+s.id+' · sample model';
- document.querySelectorAll('.size-btn').forEach(b=>b.classList.toggle('active',b.dataset.size===selected));
- const scale=s.shape;
- const torso=$('bodyTorso'), dress=$('dressShape');
- const waistRatio=(s.w/70), hipRatio=(s.hip/96), bustRatio=(s.b/88);
- torso.setAttribute('transform','translate(120 0) scale('+bustRatio+' '+1+') translate(-120 0)');
- dress.setAttribute('transform','translate(120 0) scale('+Math.max(.88,Math.min(1.25,(bustRatio+waistRatio+hipRatio)/3))+' 1) translate(-120 0)');
- $('chartRows').innerHTML=sizes.map(x=>'<tr'+(x.id===selected?' style="color:#96566f;font-weight:700"':'')+'><td>'+x.id+'</td><td>'+x.h+'</td><td>'+x.b+'</td><td>'+x.w+'</td><td>'+x.hip+'</td></tr>').join('');
- updateOutfit();
+function recommendSize(height,weight){
+ // Simple starter estimate. Replace with each supplier's actual size chart for reliable product-specific results.
+ const bmi=weight/Math.pow(height/100,2);
+ let index;
+ if(bmi<18.5) index=0;
+ else if(bmi<20) index=1;
+ else if(bmi<22) index=2;
+ else if(bmi<24.5) index=3;
+ else if(bmi<27.5) index=4;
+ else index=5;
+ // Small height/weight adjustment to avoid treating all heights identically.
+ if(height<155 && index>0) index--;
+ if(height>=175 && index<5) index++;
+ return ['XS','S','M','L','XL','XXL'][Math.max(0,Math.min(5,index))];
 }
-function updateOutfit(){
- const type=$('garment').value, dress=$('dressShape');
- if(type==='dress'){dress.setAttribute('d','M103 107 Q88 112 91 142 L99 181 Q103 197 87 270 L155 270 Q139 197 143 181 L151 142 Q154 112 139 107 L133 105 L109 105Z');}
- else if(type==='top'){dress.setAttribute('d','M103 107 Q88 112 91 142 L99 181 L143 181 L151 142 Q154 112 139 107 L133 105 L109 105Z');}
- else{dress.setAttribute('d','M103 107 Q88 112 91 142 L99 181 L143 181 L151 142 Q154 112 139 107 L133 105 L109 105Z');}
-}
-document.querySelectorAll('.size-btn').forEach(b=>b.addEventListener('click',()=>{selected=b.dataset.size;render()}));
-$('garment').addEventListener('change',updateOutfit);
-render();
+$('find').addEventListener('click',()=>{
+ const h=Number($('height').value),w=Number($('weight').value);
+ if(!h||!w||h<130||h>210||w<30||w>180){alert('Please enter a valid height (130–210 cm) and weight (30–180 kg).');return;}
+ const size=recommendSize(h,w), product=$('product');
+ $('size').textContent=size;
+ $('explain').textContent='Based on your height ('+h+' cm) and weight ('+w+' kg), this is our estimated starting size.';
+ $('productName').textContent='For: '+product.options[product.selectedIndex].text;
+ $('result').classList.add('show');
+ $('result').scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+$('again').addEventListener('click',()=>{$('result').classList.remove('show');$('height').focus();});
 </script>
-</body></html>
+</body>
+</html>
