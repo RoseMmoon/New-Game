@@ -59,39 +59,35 @@ function buildModel(){
   ellipsoid('ear',[s*.112,1.99,0],[.018,.035,.022],skin,16);
  }
  ellipsoid('nose',[0,1.995,.112],[.012,.024,.014],skin,16);
- // Hierarchical bone rig. Rounded overlapping joint covers prevent visible gaps.
- const rigBones=[];
- function boneAt(parent,name,pos){const bone=new THREE.Bone();bone.name=name;bone.position.set(...pos);parent.add(bone);rigBones.push(bone);return bone}
- function capsuleOn(parent,name,end,r1,r2){
-  const v=new THREE.Vector3(...end),len=v.length();
-  const geo=new THREE.CapsuleGeometry((r1+r2)*.5,Math.max(.015,len-r1-r2),8,20);
-  const mesh=new THREE.Mesh(geo,skin);mesh.name=name;mesh.position.copy(v).multiplyScalar(.5);
-  mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),v.clone().normalize());
-  mesh.castShadow=true;mesh.receiveShadow=true;parent.add(mesh);return mesh;
+ // Continuous limb surfaces: each arm and leg is one tapered tube,
+ // so there are no separate elbow or knee caps creating visible seams.
+ for(const side of [-1,1]){
+  const armPoints=[
+   [side*.17,1.62,0],
+   [side*.235,1.53,.006],
+   [side*.275,1.40,.012],
+   [side*.292,1.29,.018],
+   [side*.302,1.17,.022],
+   [side*.31,1.06,.025]
+  ];
+  tube('Continuous arm '+side,armPoints,[.060,.057,.049,.043,.034,.026],skin,40);
+  ellipsoid('Hand '+side,[side*.314,1.005,.03],[.031,.063,.024],skin,24);
+  for(let f=0;f<4;f++){
+   const finger=ellipsoid('Finger '+side+' '+f,[side*(.291+f*.015),.948,.033],[.007,.035,.007],skin,12);
+  }
+  const legPoints=[
+   [side*.105,.88,0],
+   [side*.112,.76,.005],
+   [side*.116,.62,.012],
+   [side*.119,.49,.018],
+   [side*.12,.35,.022],
+   [side*.12,.20,.018],
+   [side*.12,.075,.008]
+  ];
+  tube('Continuous leg '+side,legPoints,[.091,.085,.073,.061,.049,.038,.030],skin,48);
+  ellipsoid('Shoe '+side,[side*.12,.045,.065],[.052,.035,.105],shoeMat,24);
  }
- for(const s of [-1,1]){
-  // Shoulder -> elbow -> wrist -> hand
-  const shoulder=boneAt(model,'shoulder_'+s,[s*.18,1.63,0]);
-  const elbowOffset=[s*.09,-.29,.01],wristOffset=[s*.035,-.31,.012];
-  capsuleOn(shoulder,'upper_arm_'+s,elbowOffset,.058,.043);
-  const elbow=boneAt(shoulder,'elbow_'+s,elbowOffset);
-  // Parent joint cover to the elbow so it follows the rig.
-  const elbowCover=new THREE.Mesh(new THREE.SphereGeometry(1,24,18),skin);elbowCover.scale.set(.044,.047,.044);elbowCover.position.set(0,0,0);elbow.add(elbowCover);
-  capsuleOn(elbow,'forearm_'+s,wristOffset,.043,.027);
-  const wrist=boneAt(elbow,'wrist_'+s,wristOffset);
-  const handMesh=new THREE.Mesh(new THREE.SphereGeometry(1,24,18),skin);handMesh.name='hand_'+s;handMesh.scale.set(.032,.055,.022);handMesh.position.y=-.035;wrist.add(handMesh);
-  for(let f=0;f<4;f++){const finger=new THREE.Mesh(new THREE.CapsuleGeometry(.006,.035,4,10),skin);finger.position.set(s*(f-1.5)*.012,-.085,.002);finger.rotation.z=s*.08;wrist.add(finger)}
-  // Hip -> knee -> ankle -> foot
-  const hip=boneAt(model,'hip_'+s,[s*.105,.88,0]);
-  const kneeOffset=[s*.008,-.43,.012],ankleOffset=[s*.005,-.34,-.012];
-  capsuleOn(hip,'thigh_'+s,kneeOffset,.083,.056);
-  const knee=boneAt(hip,'knee_'+s,kneeOffset);
-  const kneeCover=new THREE.Mesh(new THREE.SphereGeometry(1,24,18),skin);kneeCover.scale.set(.057,.061,.056);knee.add(kneeCover);
-  capsuleOn(knee,'calf_'+s,ankleOffset,.056,.031);
-  const ankle=boneAt(knee,'ankle_'+s,ankleOffset);
-  const foot=new THREE.Mesh(new THREE.SphereGeometry(1,24,18),shoeMat);foot.name='foot_'+s;foot.scale.set(.052,.034,.105);foot.position.set(0,-.045,.055);ankle.add(foot);
- }
- model.userData.rigBones=rigBones;
+
  // Fitted dress built from a smooth custom profile, not a circular lathe.
  const dressRings=[[.72,.205,.135],[.82,.20,.13],[.94,.17,.115],[1.08,.15,.108],[1.22,.155,.112],[1.38,.19,.13],[1.50,.20,.125],[1.61,.16,.105],[1.70,.12,.09]];
  const N=48,dv=[],di=[];
