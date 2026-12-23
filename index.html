@@ -1,166 +1,93 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#fff7fa"><title>RoseMmoon | 3D Size Studio</title>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fff7fa">
+<title>RoseMmoon | 3D Size Studio</title>
 <style>
-:root{--r:#94516c;--g:#b99b63;--ink:#34252d;--muted:#8b7881;--line:#efdee5}*{box-sizing:border-box}body{margin:0;background:#fff9fb;color:var(--ink);font-family:Arial,sans-serif}.top{height:4px;background:linear-gradient(90deg,#d88eaa,#e7cda1,#d88eaa)}header{max-width:1050px;margin:auto;padding:17px 4%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}.brand{font:27px Georgia;color:var(--r)}.brand small{display:block;font:9px Arial;letter-spacing:2px;color:var(--g);margin-top:4px}button{cursor:pointer}.adminBtn,.soft{border:1px solid var(--line);background:white;color:var(--r);border-radius:10px;padding:11px 13px;font-weight:bold}main{max-width:1050px;margin:auto;padding:25px 15px 50px}.intro{text-align:center;margin-bottom:22px}.intro small{letter-spacing:2px;color:var(--g);font-weight:bold}.intro h1{font:clamp(30px,6vw,43px) Georgia;margin:8px}.intro p,.hint{color:var(--muted);font-size:12px;line-height:1.55}.layout{display:grid;grid-template-columns:1.05fr .95fr;gap:16px}.panel{background:white;border:1px solid var(--line);border-radius:17px;padding:17px;box-shadow:0 9px 28px #70445a0a}.viewer{padding:0;overflow:hidden}.vtop{padding:14px 16px;display:flex;justify-content:space-between}.vtop strong{font:19px Georgia}.vtop span{font-size:11px;color:var(--muted)}#stage{height:440px;background:radial-gradient(ellipse,#fff 0,#fff2f7 70%,#f8e8ef 100%);touch-action:pan-y}#stage ara-character{display:block;width:100%;height:100%;--ara-background:transparent}.modelAdjust{padding:10px 13px 4px;border-top:1px solid var(--line);background:#fffafd}.adjustTitle{font:15px Georgia;color:var(--r);margin-bottom:8px}.adjustGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.adjustGrid input,.adjustGrid select{height:37px;padding:0 7px;font-size:13px}.adjustGrid label{font-size:10px;margin-bottom:4px}.adjustHint{font-size:10px;color:var(--muted);margin:7px 0 3px}.rangeControl{margin:10px 0 13px}.rangeHead{display:flex;justify-content:space-between;align-items:center}.rangeHead label{margin:0}.rangeHead strong{font-size:13px;color:var(--r)}input[type=range]{height:25px;padding:0;border:0;background:transparent;accent-color:var(--r);touch-action:pan-y}.rangeEnds{display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-top:-2px}.outfitPicker{margin-top:9px}.outfitPicker select{height:39px;font-size:13px}.viewBtns{display:none;gap:7px;justify-content:center;padding:11px;border-top:1px solid var(--line)}.viewBtns button{border:1px solid var(--line);background:white;border-radius:9px;padding:9px 12px;color:var(--r);font-size:12px}.viewBtns button.active{background:#f9eaf0}h2{font:20px Georgia;margin:0 0 15px}.step{margin-bottom:16px}.step h3{font:16px Georgia;margin:0 0 9px}.n{display:inline-grid;place-items:center;width:23px;height:23px;border-radius:50%;background:#faedf2;color:var(--r);font:bold 12px Arial;margin-right:6px}label{display:block;font-size:11px;color:var(--muted);margin:0 0 6px 2px}input,select{width:100%;height:44px;border:1px solid #ead9e1;border-radius:10px;background:white;padding:0 10px;font-size:15px;color:var(--ink);min-width:0}.grid2,.grid3{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}.primary{width:100%;height:49px;border:0;border-radius:11px;background:var(--r);color:white;font-weight:bold;font-size:15px}.result{display:none;margin-top:13px;border:1px solid #ecd7e0;background:#fff5f8;border-radius:12px;padding:15px}.result.show{display:block}.size{font:52px Georgia;color:var(--r)}.result p{font-size:12px;line-height:1.5;color:#725965}.note{background:#fff9ef;border:1px solid #f0e5cf;color:#786747;padding:11px;border-radius:10px;font-size:11px;line-height:1.5;margin-top:12px}.admin{display:none;margin-bottom:16px}.admin.show{display:block}.chart{display:grid;grid-template-columns:48px repeat(3,1fr);gap:6px;align-items:center;margin:10px 0}.chart input{height:36px;padding:0 6px;font-size:12px}.chart label{margin:0}.adminActions{display:flex;gap:8px}.adminActions button{border:0;border-radius:9px;padding:10px 12px;background:var(--r);color:white;font-weight:bold}.adminActions .soft{background:#f7eaf0;color:var(--r)}.status{font-size:11px;color:var(--muted);margin-top:9px}footer{text-align:center;padding:20px;border-top:1px solid var(--line);color:#9b8990;font-size:11px}footer b{font:16px Georgia;color:var(--r)}@media(max-width:740px){.layout{grid-template-columns:1fr}#stage{height:360px}.adjustGrid{gap:5px}.adjustGrid input,.adjustGrid select{height:35px;font-size:12px}.adminBtn{font-size:11px}main{padding:18px 12px 40px}}@media(max-width:390px){.panel{padding:13px}.grid3{gap:5px}.adjustGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.vtop span{font-size:10px}}
-</style><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script></head><body><div class="top"></div><header><div class="brand">RoseMmoon<small>LET YOUR BEAUTY SPEAK</small></div><button class="adminBtn" id="adminToggle">Size chart settings</button></header>
-<main><section class="intro"><small>VIRTUAL FITTING STUDIO</small><h1>Find your perfect fit</h1><p>Explore your 3D fitting model and compare your measurements with your product's supplier size chart.</p></section>
-<section class="panel admin" id="admin"><h2>Supplier size chart</h2><p class="hint">Enter real garment measurements from your supplier. Saved only in this browser.</p><div class="grid2"><div><label>Product name</label><input id="chartProduct" placeholder="Example: Summer dress"></div><div><label>Fabric</label><select id="fabric"><option>Cotton</option><option>Denim</option><option>Satin</option><option>Polyester</option><option>Other</option></select></div></div><div class="chart" id="chart"><label>Size</label><label>Bust cm</label><label>Waist cm</label><label>Hip cm</label></div><div class="adminActions"><button id="save">Save chart</button><button class="soft" id="clear">Clear</button></div><div class="status" id="status">No chart saved.</div></section>
-<div class="layout"><section class="panel viewer"><div class="vtop"><strong>3D fitting model</strong><span>Drag to rotate · pinch to zoom</span></div><div id="stage"><ara-character preset="The Female Executive" animation="idle" detail="high" zoom background="#fff3f7"></ara-character></div><div class="modelAdjust"><div class="adjustTitle">Your measurements</div><div class="rangeControl"><div class="rangeHead"><label for="heightRange">Height</label><strong id="heightValue">5 ft 3 in</strong></div><input id="heightRange" type="range" min="54" max="72" step="1" value="63"><div class="rangeEnds"><span>Min 4 ft 6 in</span><span>Max 6 ft</span></div></div><div class="rangeControl"><div class="rangeHead"><label for="weight">Weight</label><strong id="weightValue">55 kg</strong></div><input id="weight" type="range" min="35" max="100" step="1" value="55"><div class="rangeEnds"><span>Min 35 kg</span><span>Max 100 kg</span></div></div><div class="outfitPicker"><label for="outfitPreset">Choose your outfit</label><select id="outfitPreset"><option value="casual">Everyday casual · T-shirt & jeans</option><option value="street">Street style · Oversized tee & baggy jeans</option><option value="summer">Summer look · Tank top & shorts</option><option value="dress">Cute look · Casual dress</option><option value="chic">Chic look · Blouse & skirt</option><option value="party">Party look · Evening dress</option></select></div><p class="adjustHint">Choose a trendy outfit. Height and weight are the only body adjustments.</p></div><div class="viewBtns"><button data-view="front" class="active">Front</button><button data-view="side">Side</button><button data-view="back">Back</button><button id="reset">Reset</button></div></section>
-<section class="panel"><h2>Your fitting details</h2><div class="step"><h3><span class="n">1</span>Choose product</h3><label>Product name (must match saved chart)</label><input id="product" placeholder="Enter product name"></div>
-<div class="step"><h3><span class="n">2</span>Body measurements for size matching</h3><p class="hint">These do not adjust the 3D model. Enter your measurements to compare with the supplier chart.</p><div class="grid3"><div><label>Bust · cm</label><input id="bust" type="number" min="35" max="180" placeholder="88"></div><div><label>Waist · cm</label><input id="waist" type="number" min="35" max="180" placeholder="70"></div><div><label>Hips · cm</label><input id="hip" type="number" min="35" max="180" placeholder="94"></div></div></div>
-<div class="step"><label>Preferred fit</label><select id="fit"><option value="6">Regular fit</option><option value="12">Loose fit</option><option value="2">Close fit</option></select></div><button class="primary" id="calc">Find my size</button><div class="result" id="result"><div style="font-size:10px;letter-spacing:1.5px;color:#8b7881">SUGGESTED SIZE FROM YOUR CHART</div><div class="size" id="sizeOut">—</div><p id="resultText"></p></div><div class="note"><b>Important:</b> The 3D figure is a visual estimate, not a body scan. Size matching uses your bust, waist and hip measurements against the real garment chart. Fabric stretch and garment construction also affect fit.</div></section></div></main><footer><b>RoseMmoon Fashion</b><br>Let Your Beauty Speak</footer>
-<script type="module" src="https://cdn.jsdelivr.net/npm/ara3d@0/dist/embed.js"></script><script type="module">
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
-import {OrbitControls} from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js';
-const $=id=>document.getElementById(id),stage=$('stage');let scene,camera,renderer,controls,model,torso;
-function limb(a,b,r1,r2,mat){const A=new THREE.Vector3(...a),B=new THREE.Vector3(...b),d=B.clone().sub(A),m=new THREE.Mesh(new THREE.CylinderGeometry(r2,r1,d.length(),18),mat);m.position.copy(A).add(B).multiplyScalar(.5);m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());m.castShadow=true;model.add(m)}
-function buildModel(){
- model=new THREE.Group();
- const skin=new THREE.MeshStandardMaterial({color:0xd9a58f,roughness:.78});
- const dress=new THREE.MeshStandardMaterial({color:0xc87598,roughness:.68});
- const trim=new THREE.MeshStandardMaterial({color:0xe8c6a0,metalness:.12,roughness:.48});
- const hairmat=new THREE.MeshStandardMaterial({color:0x38272d,roughness:.9});
- const shoeMat=new THREE.MeshStandardMaterial({color:0x6d4057,roughness:.58});
- const dark=new THREE.MeshStandardMaterial({color:0x39272c,roughness:.8});
- function ellipsoid(name,pos,scale,mat,seg=32){const m=new THREE.Mesh(new THREE.SphereGeometry(1,seg,24),mat);m.name=name;m.position.set(...pos);m.scale.set(...scale);m.castShadow=true;m.receiveShadow=true;model.add(m);return m}
- function tube(name,points,radii,mat,segments=24){
-  const curve=new THREE.CatmullRomCurve3(points.map(p=>new THREE.Vector3(...p)));
-  const frames=curve.computeFrenetFrames(segments,false),verts=[],indices=[],sides=32;
-  for(let i=0;i<=segments;i++){const t=i/segments,p=curve.getPointAt(t),idx=t*(radii.length-1),lo=Math.floor(idx),f=idx-lo,r=THREE.MathUtils.lerp(radii[lo],radii[Math.min(lo+1,radii.length-1)],f);
-   for(let j=0;j<=sides;j++){const a=j/sides*Math.PI*2,n=frames.normals[i].clone().multiplyScalar(Math.cos(a)).addScaledVector(frames.binormals[i],Math.sin(a));verts.push(p.x+n.x*r,p.y+n.y*r,p.z+n.z*r)}
-  }
-  for(let i=0;i<segments;i++)for(let j=0;j<sides;j++){const a=i*(sides+1)+j,b=a+sides+1;indices.push(a,b,a+1,b,b+1,a+1)}
-  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(verts,3));g.setIndex(indices);g.computeVertexNormals();const m=new THREE.Mesh(g,mat);m.name=name;m.castShadow=true;model.add(m);return m;
- }
- function bodySurface(){
-  // Anatomical torso cross-sections: waist, ribcage, shoulders and pelvis.
-  const rings=[
-   [0.78,.145,.115,0],[.88,.17,.125,0],[1.00,.155,.112,0],[1.12,.135,.105,0],
-   [1.25,.15,.12,0],[1.39,.185,.135,0],[1.52,.195,.125,0],[1.63,.155,.105,0],[1.72,.105,.09,0]
-  ],N=48,v=[],ix=[];
-  rings.forEach(([y,rx,rz,z],k)=>{for(let j=0;j<=N;j++){const a=j/N*Math.PI*2;v.push(Math.cos(a)*rx,y,z+Math.sin(a)*rz)}});
-  for(let k=0;k<rings.length-1;k++)for(let j=0;j<N;j++){const a=k*(N+1)+j,b=a+N+1;ix.push(a,a+1,b,a+1,b+1,b)}
-  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(v,3));g.setIndex(ix);g.computeVertexNormals();
-  torso=new THREE.Mesh(g,skin);torso.name='Anatomical torso';torso.castShadow=true;model.add(torso);
- }
- // One continuous implicit skin surface. Torso, pelvis, neck, head,
- // arms, hands and legs are blended into a single watertight mesh.
- function unifiedSkin(){
-  const primitives=[];
-  const addEll=(cx,cy,cz,rx,ry,rz)=>primitives.push(p=>{
-   const x=(p[0]-cx)/rx,y=(p[1]-cy)/ry,z=(p[2]-cz)/rz;
-   const k0=Math.hypot(x,y,z),k1=Math.hypot(x/rx,y/ry,z/rz);
-   return k0*(k0-1)/Math.max(k1,1e-6);
-  });
-  const addCaps=(a,b,r)=>primitives.push(p=>{
-   const ax=a[0],ay=a[1],az=a[2],dx=b[0]-ax,dy=b[1]-ay,dz=b[2]-az;
-   const t=THREE.MathUtils.clamp(((p[0]-ax)*dx+(p[1]-ay)*dy+(p[2]-az)*dz)/(dx*dx+dy*dy+dz*dz),0,1);
-   return Math.hypot(p[0]-ax-dx*t,p[1]-ay-dy*t,p[2]-az-dz*t)-r;
-  });
-  addEll(0,.88,0,.19,.17,.125);       // pelvis
-  addEll(0,1.22,0,.19,.43,.13);       // torso
-  addEll(0,1.52,0,.205,.17,.13);      // chest/shoulders
-  addEll(0,1.76,0,.067,.13,.067);     // neck
-  addEll(0,2.02,.005,.112,.155,.105);// head
-  addEll(0,1.96,.035,.083,.075,.083);// jaw
-  for(const s of [-1,1]){
-   // Overlapping tapered capsule chain with smooth union at every joint.
-   const arm=[[s*.15,1.64,0],[s*.22,1.54,.006],[s*.27,1.42,.012],[s*.292,1.29,.018],[s*.302,1.16,.022],[s*.31,1.06,.025],[s*.314,1.005,.03]];
-   const ar=[.064,.057,.051,.045,.036,.03,.027];
-   for(let i=0;i<arm.length-1;i++)addCaps(arm[i],arm[i+1],(ar[i]+ar[i+1])*.5);
-   addEll(s*.314,.995,.03,.032,.065,.026);
-   const leg=[[s*.105,.91,0],[s*.112,.78,.005],[s*.116,.63,.012],[s*.119,.49,.018],[s*.12,.35,.022],[s*.12,.20,.018],[s*.12,.075,.008]];
-   const lr=[.105,.09,.078,.067,.055,.043,.034];
-   for(let i=0;i<leg.length-1;i++)addCaps(leg[i],leg[i+1],(lr[i]+lr[i+1])*.5);
-   addEll(s*.12,.055,.045,.047,.055,.09);
-  }
-  const smooth=(a,b,k=.075)=>{const h=Math.max(k-Math.abs(a-b),0)/k;return Math.min(a,b)-h*h*k*.25};
-  const sdf=p=>{let d=Infinity;for(const fn of primitives)d=smooth(d,fn(p));return d};
-  const step=.035,x0=-.49,x1=.49,y0=-.015,y1=2.22,z0=-.235,z1=.235;
-  const nx=Math.ceil((x1-x0)/step),ny=Math.ceil((y1-y0)/step),nz=Math.ceil((z1-z0)/step);
-  const vals=new Float32Array((nx+1)*(ny+1)*(nz+1));
-  const id=(i,j,k)=>(i*(ny+1)+j)*(nz+1)+k;
-  for(let i=0;i<=nx;i++)for(let j=0;j<=ny;j++)for(let k=0;k<=nz;k++)vals[id(i,j,k)]=sdf([x0+i*step,y0+j*step,z0+k*step]);
-  const pos=[],norm=[],tet=[[0,5,1,6],[0,1,2,6],[0,2,3,6],[0,3,7,6],[0,7,4,6],[0,4,5,6]];
-  const corners=[[0,0,0],[1,0,0],[1,1,0],[0,1,0],[0,0,1],[1,0,1],[1,1,1],[0,1,1]];
-  const grad=p=>{const e=.002;return new THREE.Vector3(sdf([p[0]+e,p[1],p[2]])-sdf([p[0]-e,p[1],p[2]]),sdf([p[0],p[1]+e,p[2]])-sdf([p[0],p[1]-e,p[2]]),sdf([p[0],p[1],p[2]+e])-sdf([p[0],p[1],p[2]-e])).normalize()};
-  const emit=(a,b,c)=>{const A=new THREE.Vector3(...a),B=new THREE.Vector3(...b),C=new THREE.Vector3(...c),center=[(a[0]+b[0]+c[0])/3,(a[1]+b[1]+c[1])/3,(a[2]+b[2]+c[2])/3],n=B.clone().sub(A).cross(C.clone().sub(A)),g=grad(center);if(n.dot(g)<0){const t=b;b=c;c=t}for(const p of [a,b,c]){const n=grad(p);pos.push(...p);norm.push(n.x,n.y,n.z)}};
-  const interp=(a,b,va,vb)=>{const t=va/(va-vb);return [a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t]};
-  for(let i=0;i<nx;i++)for(let j=0;j<ny;j++)for(let k=0;k<nz;k++){
-   const cp=corners.map(([a,b,d])=>[x0+(i+a)*step,y0+(j+b)*step,z0+(k+d)*step]),cv=corners.map(([a,b,d])=>vals[id(i+a,j+b,k+d)]);
-   if(cv.every(v=>v>=0)||cv.every(v=>v<0))continue;
-   for(const t of tet){const inside=t.filter(q=>cv[q]<0),outside=t.filter(q=>cv[q]>=0);if(!inside.length||!outside.length)continue;
-    const edge=(u,v)=>interp(cp[u],cp[v],cv[u],cv[v]);
-    if(inside.length===1){emit(edge(inside[0],outside[0]),edge(inside[0],outside[1]),edge(inside[0],outside[2]))}
-    else if(inside.length===3){emit(edge(outside[0],inside[0]),edge(outside[0],inside[1]),edge(outside[0],inside[2]))}
-    else{const a=edge(inside[0],outside[0]),b=edge(inside[0],outside[1]),cc=edge(inside[1],outside[0]),d=edge(inside[1],outside[1]);emit(a,b,cc);emit(b,d,cc)}
-   }
-  }
-  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(norm,3));
-  const mesh=new THREE.Mesh(g,skin);mesh.name='Single continuous smooth skin mesh';mesh.castShadow=true;mesh.receiveShadow=true;model.add(mesh);return mesh;
- }
- const bodyMesh=unifiedSkin();
- // Hair and facial details remain separate from the continuous skin surface.
- ellipsoid('hair cap',[0,2.095,-.012],[.12,.105,.116],hairmat);
- ellipsoid('back hair',[0,1.84,-.075],[.13,.27,.075],hairmat);
- for(const s of [-1,1]){
-  ellipsoid('side hair',[s*.105,1.98,-.005],[.035,.17,.065],hairmat);
-  ellipsoid('eye',[s*.039,2.035,.101],[.009,.012,.006],dark,16);
-  ellipsoid('ear',[s*.112,1.99,0],[.018,.035,.022],skin,16);
- }
- ellipsoid('fringe',[0,2.105,.075],[.095,.045,.045],hairmat);
- ellipsoid('nose',[0,1.995,.112],[.012,.024,.014],skin,16);
- // Fitted dress built from a smooth custom profile, not a circular lathe.
- const dressRings=[[.72,.205,.135],[.82,.20,.13],[.94,.17,.115],[1.08,.15,.108],[1.22,.155,.112],[1.38,.19,.13],[1.50,.20,.125],[1.61,.16,.105],[1.70,.12,.09]];
- const N=48,dv=[],di=[];
- dressRings.forEach(([y,rx,rz],k)=>{for(let j=0;j<=N;j++){const a=j/N*Math.PI*2;dv.push(Math.cos(a)*rx,y,Math.sin(a)*rz)}});
- for(let k=0;k<dressRings.length-1;k++)for(let j=0;j<N;j++){const a=k*(N+1)+j,b=a+N+1;di.push(a,b,a+1,a+1,b,b+1)}
- const dg=new THREE.BufferGeometry();dg.setAttribute('position',new THREE.Float32BufferAttribute(dv,3));dg.setIndex(di);dg.computeVertexNormals();
- const dressMesh=new THREE.Mesh(dg,dress);dressMesh.name='Fitted pink dress';dressMesh.castShadow=true;model.add(dressMesh);
- const belt=new THREE.Mesh(new THREE.TorusGeometry(.155,.008,10,48),trim);belt.rotation.x=Math.PI/2;belt.position.y=1.08;model.add(belt);
- scene.add(model);
- model.userData.body=bodyMesh;model.userData.dress=dressMesh;
- updateModel();
-}
-let araUpdateTimer=null,araBlobUrl=null,araPreviousUrl=null;
+:root{--rose:#94516c;--gold:#b99b63;--ink:#34252d;--muted:#8b7881;--line:#efdee5}
+*{box-sizing:border-box}
+body{margin:0;background:#fff9fb;color:var(--ink);font-family:Arial,sans-serif}
+.top{height:4px;background:linear-gradient(90deg,#d88eaa,#e7cda1,#d88eaa)}
+header{max-width:900px;margin:auto;padding:18px 5%;border-bottom:1px solid var(--line)}
+.brand{font:27px Georgia;color:var(--rose)}
+.brand small{display:block;font:9px Arial;letter-spacing:2px;color:var(--gold);margin-top:4px}
+main{max-width:760px;margin:auto;padding:25px 14px 45px}
+.intro{text-align:center;margin-bottom:20px}
+.intro small{letter-spacing:2px;color:var(--gold);font-weight:bold}
+.intro h1{font:clamp(30px,6vw,42px) Georgia;margin:8px}
+.intro p{font-size:13px;line-height:1.5;color:var(--muted)}
+.panel{background:white;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 9px 28px #70445a0a}
+.vtop{padding:15px 17px;display:flex;justify-content:space-between;align-items:center}
+.vtop strong{font:20px Georgia;color:var(--rose)}
+.vtop span{font-size:11px;color:var(--muted)}
+#stage{height:clamp(350px,65vh,560px);background:radial-gradient(ellipse,#fff 0,#fff2f7 70%,#f8e8ef 100%)}
+#stage ara-character{display:block;width:100%;height:100%;--ara-background:transparent}
+.controls{padding:18px 18px 20px;border-top:1px solid var(--line);background:#fffafd}
+.controls h2{font:19px Georgia;color:var(--rose);margin:0 0 17px}
+.rangeControl{margin:0 0 18px}
+.rangeHead{display:flex;justify-content:space-between;align-items:center;margin-bottom:7px}
+label{font-size:13px;color:var(--muted)}
+.rangeHead strong{font-size:15px;color:var(--rose)}
+input[type=range]{width:100%;height:27px;padding:0;border:0;background:transparent;accent-color:var(--rose);touch-action:pan-y}
+.rangeEnds{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:-2px}
+footer{text-align:center;padding:20px;color:#9b8990;font-size:11px}
+footer b{font:16px Georgia;color:var(--rose)}
+@media(max-width:500px){main{padding:18px 10px 35px}#stage{height:390px}.vtop span{font-size:10px}}
+</style>
+</head>
+<body>
+<div class="top"></div>
+<header><div class="brand">RoseMmoon<small>LET YOUR BEAUTY SPEAK</small></div></header>
+<main>
+<section class="intro"><small>VIRTUAL FITTING STUDIO</small><h1>Find your perfect fit</h1><p>Adjust the model using only height and weight.</p></section>
+<section class="panel">
+<div class="vtop"><strong>3D fitting model</strong><span>Drag to rotate · pinch to zoom</span></div>
+<div id="stage"><ara-character preset="The Female Executive" animation="idle" detail="high" zoom background="#fff3f7"></ara-character></div>
+<div class="controls">
+<h2>Adjust your model</h2>
+<div class="rangeControl">
+<div class="rangeHead"><label for="heightRange">Height</label><strong id="heightValue">5 ft 3 in</strong></div>
+<input id="heightRange" type="range" min="54" max="72" step="1" value="63">
+<div class="rangeEnds"><span>4 ft 6 in</span><span>6 ft 0 in</span></div>
+</div>
+<div class="rangeControl" style="margin-bottom:0">
+<div class="rangeHead"><label for="weightRange">Weight</label><strong id="weightValue">55 kg</strong></div>
+<input id="weightRange" type="range" min="35" max="100" step="1" value="55">
+<div class="rangeEnds"><span>35 kg</span><span>100 kg</span></div>
+</div>
+</div>
+</section>
+</main>
+<footer><b>RoseMmoon Fashion</b><br>Let Your Beauty Speak</footer>
+<script type="module" src="https://cdn.jsdelivr.net/npm/ara3d@0/dist/embed.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
+const norm=(v,min,max)=>clamp((v-min)/(max-min),0,1);
+let updateTimer=null,modelUrl=null,previousUrl=null;
 function updateModel(){
- const totalInches=Number($('heightRange').value);
- const h=totalInches*2.54;
- const kg=Number($('weight').value)||55;
- $('heightValue').textContent=Math.floor(totalInches/12)+' ft '+(totalInches%12)+' in';
+ const inches=Number($('heightRange').value);
+ const kg=Number($('weightRange').value);
+ $('heightValue').textContent=Math.floor(inches/12)+' ft '+(inches%12)+' in';
  $('weightValue').textContent=kg+' kg';
- const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
- const norm=(v,min,max)=>clamp((v-min)/(max-min),0,1);
- const params={gender:0,ageYears:25,height:norm(h,145,180),weight:norm(kg,35,100)};
- const presets={
-  casual:"The Female Executive",
-  street:"The Adventurer",
-  summer:"The Bride",
-  dress:"The Bride",
-  chic:"The Female Executive",
-  party:"The Bride"
- };
- const character={kind:"ara-character",version:1,preset:presets[$('outfitPreset')?.value||"casual"],params};
- clearTimeout(araUpdateTimer);
- araUpdateTimer=setTimeout(()=>{
-  const el=stage.querySelector('ara-character');
+ const params={gender:0,ageYears:25,height:norm(inches*2.54,145,180),weight:norm(kg,35,100)};
+ const character={kind:'ara-character',version:1,preset:'The Female Executive',params};
+ clearTimeout(updateTimer);
+ updateTimer=setTimeout(()=>{
+  const el=document.querySelector('#stage ara-character');
   if(!el)return;
   const blob=new Blob([JSON.stringify(character)],{type:'application/json'});
-  araPreviousUrl=araBlobUrl;
-  araBlobUrl=URL.createObjectURL(blob);
-  el.setAttribute('src',araBlobUrl);
-  el.addEventListener('load',()=>{if(araPreviousUrl){URL.revokeObjectURL(araPreviousUrl);araPreviousUrl=null}},{once:true});
+  previousUrl=modelUrl;
+  modelUrl=URL.createObjectURL(blob);
+  el.setAttribute('src',modelUrl);
+  el.addEventListener('load',()=>{if(previousUrl){URL.revokeObjectURL(previousUrl);previousUrl=null}},{once:true});
  },350);
 }
-function init(){scene=new THREE.Scene();scene.background=new THREE.Color(0xfff3f7);camera=new THREE.PerspectiveCamera(34,stage.clientWidth/stage.clientHeight,.1,100);camera.position.set(0,1.3,5.5);renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.6));renderer.setSize(stage.clientWidth,stage.clientHeight);renderer.shadowMap.enabled=true;renderer.outputColorSpace=THREE.SRGBColorSpace;stage.appendChild(renderer.domElement);scene.add(new THREE.HemisphereLight(0xffffff,0xd5a9bb,2));const light=new THREE.DirectionalLight(0xffffff,2);light.position.set(-3,5,4);light.castShadow=true;scene.add(light);const floor=new THREE.Mesh(new THREE.CircleGeometry(1.4,48),new THREE.MeshStandardMaterial({color:0xf1dfe6}));floor.rotation.x=-Math.PI/2;floor.position.y=-.02;floor.scale.x=1.4;scene.add(floor);controls=new OrbitControls(camera,renderer.domElement);controls.target.set(0,1.12,0);controls.enableDamping=true;controls.minDistance=3.7;controls.maxDistance=7;buildModel();function animate(){requestAnimationFrame(animate);controls.update();renderer.render(scene,camera)}animate();new ResizeObserver(()=>{camera.aspect=stage.clientWidth/stage.clientHeight;camera.updateProjectionMatrix();renderer.setSize(stage.clientWidth,stage.clientHeight)}).observe(stage)}
-function view(v){const d=5.5;camera.position.set(v==='side'?d:0,1.3,v==='back'?-d:v==='side'?0:d);controls.target.set(0,1.12,0);controls.update();document.querySelectorAll('[data-view]').forEach(x=>x.classList.toggle('active',x.dataset.view===v))}
-document.querySelectorAll('[data-view]').forEach(x=>x.onclick=()=>view(x.dataset.view));$('reset').onclick=()=>view('front');['heightRange','weight'].forEach(id=>$(id).addEventListener('input',updateModel));$('outfitPreset').addEventListener('change',updateModel);
-const sizes=['XS','S','M','L','XL','XXL'];let chartData=JSON.parse(localStorage.getItem('rmChart')||'null');
-function drawChart(){const el=$('chart');el.innerHTML='<label>Size</label><label>Bust cm</label><label>Waist cm</label><label>Hip cm</label>';sizes.forEach(s=>{const d=chartData?.sizes?.[s]||{};el.insertAdjacentHTML('beforeend','<b style="font-size:12px">'+s+'</b><input type="number" data-s="'+s+'" data-p="bust" value="'+(d.bust||'')+'" placeholder="cm"><input type="number" data-s="'+s+'" data-p="waist" value="'+(d.waist||'')+'" placeholder="cm"><input type="number" data-s="'+s+'" data-p="hip" value="'+(d.hip||'')+'" placeholder="cm">')})}
-if(chartData){$('chartProduct').value=chartData.product;$('product').value=chartData.product;$('fabric').value=chartData.fabric||'Cotton';$('status').textContent='Supplier chart loaded on this device.'}drawChart();
-$('adminToggle').onclick=()=>$('admin').classList.toggle('show');
-$('save').onclick=()=>{const d={product:$('chartProduct').value.trim(),fabric:$('fabric').value,sizes:{}};document.querySelectorAll('#chart input').forEach(i=>{d.sizes[i.dataset.s]??={};d.sizes[i.dataset.s][i.dataset.p]=Number(i.value)||null});if(!d.product){$('status').textContent='Enter a product name first.';return}localStorage.setItem('rmChart',JSON.stringify(d));chartData=d;$('product').value=d.product;$('status').textContent='Saved on this device only. Not shared online.'};
-$('clear').onclick=()=>{localStorage.removeItem('rmChart');chartData=null;drawChart();$('status').textContent='Chart removed from this browser.'};
-$('calc').onclick=()=>{const h=Number($('heightRange').value),wt=Number($('weight').value),body={bust:Number($('bust').value),waist:Number($('waist').value),hip:Number($('hip').value)};if(!h||!wt||wt<25||wt>200||Object.values(body).some(v=>!v||v<35||v>180)){alert('Enter height, valid weight, and bust, waist and hip measurements in cm.');return}if(!chartData){alert('First open Size chart settings and enter your supplier measurements.');$('admin').classList.add('show');return}if($('product').value.trim().toLowerCase()!==chartData.product.toLowerCase()){alert('The saved chart is for '+chartData.product+'. Please enter that product name.');return}const ease=Number($('fit').value);let best=null;sizes.forEach(s=>{const g=chartData.sizes[s];if(!g?.bust||!g?.waist||!g?.hip)return;const e={bust:g.bust-body.bust,waist:g.waist-body.waist,hip:g.hip-body.hip};if(Math.min(e.bust,e.waist,e.hip)<0)return;const score=Math.abs(e.bust-ease)+Math.abs(e.waist-ease)+Math.abs(e.hip-ease);if(!best||score<best.score)best={s,e,score}});$('result').classList.add('show');if(!best){$('sizeOut').textContent='—';$('resultText').textContent='No available size fits all three entered measurements, or the size chart is incomplete. Contact RoseMmoon.'}else{$('sizeOut').textContent=best.s;$('resultText').textContent='For '+chartData.product+': estimated garment ease — bust '+best.e.bust.toFixed(1)+' cm, waist '+best.e.waist.toFixed(1)+' cm, hips '+best.e.hip.toFixed(1)+' cm. This is calculated from your entered supplier chart. Fabric stretch and construction may affect fit.'}$('result').scrollIntoView({behavior:'smooth',block:'nearest'})};
-// Build the initial Ara body from the default measurement values.
+$('heightRange').addEventListener('input',updateModel);
+$('weightRange').addEventListener('input',updateModel);
 updateModel();
-</script></body></html>
+</script>
+</body>
+</html>
