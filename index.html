@@ -121,44 +121,24 @@ function buildModel(){
  model.userData.body=bodyMesh;model.userData.dress=dressMesh;
  updateModel();
 }
-let araUpdateTimer=null,araBlobUrl=null,araPreviousUrl=null;
 function updateModel(){
  const totalInches=Number($('heightRange').value);
- const h=totalInches*2.54;
  const kg=Number($('weight').value)||55;
  $('heightValue').textContent=Math.floor(totalInches/12)+' ft '+(totalInches%12)+' in';
  $('weightValue').textContent=kg+' kg';
- // Ara's documented macro controls are normalized 0..1, not centimetres.
- const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
- const norm=(v,min,max)=>clamp((v-min)/(max-min),0,1);
- const params={
-  gender:0,ageYears:25,
-  height:norm(h,145,180),
-  weight:norm(kg,35,100),
-  // Height and weight are the only body-shape adjustments.
+ // Keep Ara's known-good preset mounted. Unsupported custom JSON previously
+ // replaced the working model and could make Ara reject the character.
+ const presets={
+  casual:"The Female Executive",
+  street:"The Adventurer",
+  summer:"The Bride",
+  dress:"The Bride",
+  chic:"The Female Executive",
+  party:"The Bride"
  };
- const looks={
-  casual:{params:{outfit:"none",top:"oversized_tee",bottom:"baggy_jeans",shoes:"sneakers",garmentStyles:{oversized_tee:{pattern:"solid",color:"#f4e9ed"},baggy_jeans:{pattern:"denim",color:"#52749b"}}}},
-  street:{params:{outfit:"none",top:"oversized_tee",bottom:"baggy_jeans",shoes:"sneakers",garmentStyles:{oversized_tee:{pattern:"solid",color:"#29242d"},baggy_jeans:{pattern:"denim",color:"#9a9aab"},sneakers:{pattern:"solid",color:"#ffffff"}}}},
-  summer:{params:{outfit:"none",top:"tank_top",bottom:"cargo_shorts",shoes:"sandals",garmentStyles:{tank_top:{pattern:"solid",color:"#f3c4d4"},cargo_shorts:{pattern:"solid",color:"#e9dfce"}}}},
-  dress:{params:{outfit:"toigo_halter_dress_midi",shoes:"heels",outfitTint:"#eeb8cc",outfitPattern:"solid"}},
-  chic:{params:{outfit:"none",top:"silk_blouse",bottom:"fitted_mini_skirt",shoes:"heels",garmentStyles:{silk_blouse:{pattern:"solid",color:"#f5eee6"},fitted_mini_skirt:{pattern:"solid",color:"#9d526f"}}}},
-  party:{params:{outfit:"set_cocktail_dress",shoes:"heels",outfitTint:"#9b315f",outfitPattern:"solid"}}
- };
- const look=looks[$('outfitPreset')?.value||"casual"];
- const character={kind:"ara-character",version:1,preset:"The Female Executive",params:{...params,gender:0,ageYears:23,african:0,asian:0,caucasian:1,makeup:.45,lipstick:"pink",eyeMakeup:"soft",earrings:"small_hoops",...look.params}};
- clearTimeout(araUpdateTimer);
- araUpdateTimer=setTimeout(()=>{
-  const el=stage.querySelector('ara-character');
-  if(!el)return;
-  const blob=new Blob([JSON.stringify(character)],{type:'application/json'});
-  araPreviousUrl=araBlobUrl;
-  araBlobUrl=URL.createObjectURL(blob);
-  el.setAttribute('src',araBlobUrl);
-  el.addEventListener('load',()=>{if(araPreviousUrl){URL.revokeObjectURL(araPreviousUrl);araPreviousUrl=null}},{once:true});
- },350);
-}
-function init(){scene=new THREE.Scene();scene.background=new THREE.Color(0xfff3f7);camera=new THREE.PerspectiveCamera(34,stage.clientWidth/stage.clientHeight,.1,100);camera.position.set(0,1.3,5.5);renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.6));renderer.setSize(stage.clientWidth,stage.clientHeight);renderer.shadowMap.enabled=true;renderer.outputColorSpace=THREE.SRGBColorSpace;stage.appendChild(renderer.domElement);scene.add(new THREE.HemisphereLight(0xffffff,0xd5a9bb,2));const light=new THREE.DirectionalLight(0xffffff,2);light.position.set(-3,5,4);light.castShadow=true;scene.add(light);const floor=new THREE.Mesh(new THREE.CircleGeometry(1.4,48),new THREE.MeshStandardMaterial({color:0xf1dfe6}));floor.rotation.x=-Math.PI/2;floor.position.y=-.02;floor.scale.x=1.4;scene.add(floor);controls=new OrbitControls(camera,renderer.domElement);controls.target.set(0,1.12,0);controls.enableDamping=true;controls.minDistance=3.7;controls.maxDistance=7;buildModel();function animate(){requestAnimationFrame(animate);controls.update();renderer.render(scene,camera)}animate();new ResizeObserver(()=>{camera.aspect=stage.clientWidth/stage.clientHeight;camera.updateProjectionMatrix();renderer.setSize(stage.clientWidth,stage.clientHeight)}).observe(stage)}
+ const el=stage.querySelector('ara-character');
+ if(el) el.setAttribute('preset',presets[$('outfitPreset')?.value||"casual"]||"The Female Executive");
+}function init(){scene=new THREE.Scene();scene.background=new THREE.Color(0xfff3f7);camera=new THREE.PerspectiveCamera(34,stage.clientWidth/stage.clientHeight,.1,100);camera.position.set(0,1.3,5.5);renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.6));renderer.setSize(stage.clientWidth,stage.clientHeight);renderer.shadowMap.enabled=true;renderer.outputColorSpace=THREE.SRGBColorSpace;stage.appendChild(renderer.domElement);scene.add(new THREE.HemisphereLight(0xffffff,0xd5a9bb,2));const light=new THREE.DirectionalLight(0xffffff,2);light.position.set(-3,5,4);light.castShadow=true;scene.add(light);const floor=new THREE.Mesh(new THREE.CircleGeometry(1.4,48),new THREE.MeshStandardMaterial({color:0xf1dfe6}));floor.rotation.x=-Math.PI/2;floor.position.y=-.02;floor.scale.x=1.4;scene.add(floor);controls=new OrbitControls(camera,renderer.domElement);controls.target.set(0,1.12,0);controls.enableDamping=true;controls.minDistance=3.7;controls.maxDistance=7;buildModel();function animate(){requestAnimationFrame(animate);controls.update();renderer.render(scene,camera)}animate();new ResizeObserver(()=>{camera.aspect=stage.clientWidth/stage.clientHeight;camera.updateProjectionMatrix();renderer.setSize(stage.clientWidth,stage.clientHeight)}).observe(stage)}
 function view(v){const d=5.5;camera.position.set(v==='side'?d:0,1.3,v==='back'?-d:v==='side'?0:d);controls.target.set(0,1.12,0);controls.update();document.querySelectorAll('[data-view]').forEach(x=>x.classList.toggle('active',x.dataset.view===v))}
 document.querySelectorAll('[data-view]').forEach(x=>x.onclick=()=>view(x.dataset.view));$('reset').onclick=()=>view('front');['heightRange','weight'].forEach(id=>$(id).addEventListener('input',updateModel));$('outfitPreset').addEventListener('change',updateModel);
 const sizes=['XS','S','M','L','XL','XXL'];let chartData=JSON.parse(localStorage.getItem('rmChart')||'null');
