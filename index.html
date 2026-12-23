@@ -193,7 +193,8 @@ function updateSizeRecommendation(){
  $('sizeReason').textContent='Based on '+needs.map(k=>measureLabels[k].toLowerCase()+' '+vals[k]+' cm').join(', ')+'. '+(close.length?'Some measurements are close to the upper limit; check the product chart for a comfortable fit.':'Your entered measurements fall within this starter size range.')+(type==='Jeans'||type==='Pants'?' Use the inside-leg measurement and product length to check trouser length.':'');
 }
 ['bustInput','waistInput','hipsInput','inseamInput'].forEach(id=>$(id).addEventListener('input',updateSizeRecommendation));
-\nfunction updateModel(){
+
+function updateModel(){
  const inches=Number($('heightRange').value);
  const kg=Number($('weightRange').value);
  $('heightValue').textContent=Math.floor(inches/12)+' ft '+(inches%12)+' in';
@@ -237,9 +238,11 @@ document.querySelectorAll('.type').forEach(button=>{
   document.querySelectorAll('.type').forEach(item=>item.classList.remove('active'));
   button.classList.add('active');
   $('selectedType').textContent=button.dataset.type;
+  updateSizeRecommendation();
   updateModel();
  });
 });
+updateSizeRecommendation();
 updateModel();
 </script>
 </body>
