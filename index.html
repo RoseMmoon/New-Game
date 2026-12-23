@@ -40,6 +40,12 @@ input[type=range]{width:100%;height:27px;padding:0;border:0;background:transpare
 .type.active{background:#f7e6ee;border-color:#c889a3;box-shadow:inset 0 0 0 1px #c889a3}
 .selectedType{font-size:12px;color:var(--muted);margin-top:12px}
 .selectedType strong{color:var(--rose)}
+.externalPreview{padding:18px;background:#fffafd;border-top:1px solid var(--line)}
+.externalPreview h3{font:18px Georgia;color:var(--rose);margin:0 0 6px}
+.externalPreview p{font-size:12px;line-height:1.45;color:var(--muted);margin:0 0 12px}
+.externalPreview model-viewer{display:block;width:100%;height:300px;background:radial-gradient(ellipse,#fff 0,#fff2f7 75%,#f8e8ef 100%);border:1px solid var(--line);border-radius:14px}
+.externalPreview .previewNote{font-size:11px;margin:10px 2px 0}
+
 footer{text-align:center;padding:20px;color:#9b8990;font-size:11px}
 footer b{font:16px Georgia;color:var(--rose)}
 @media(max-width:500px){main{padding:18px 10px 35px}#stage{height:390px}.vtop span{font-size:10px}}
@@ -82,9 +88,16 @@ footer b{font:16px Georgia;color:var(--rose)}
 </div>
 <div class="selectedType">Selected: <strong id="selectedType">Tops</strong></div>
 </div>
+<div class="externalPreview" id="externalPreview" hidden>
+<h3 id="externalPreviewTitle">External garment preview</h3>
+<p>Rotate this free 3D garment preview. It is an additional clothing reference, not yet fitted onto the girl model.</p>
+<model-viewer id="garmentViewer" src="https://cdn.mint.gg/owned-artifacts/ac2ea84f3d36465e55b03bedbbb40d619b7b39b6077f999c9845125dde430896" alt="Free blue baggy wide-leg jeans 3D preview" camera-controls auto-rotate rotation-per-second="18deg" touch-action="pan-y" shadow-intensity="0.7" exposure="1"></model-viewer>
+<p class="previewNote" id="externalPreviewNote">Free CC0 garment asset · commercial use allowed.</p>
+</div>
 </section>
 </main>
 <footer><b>RoseMmoon Fashion</b><br>Let Your Beauty Speak</footer>
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.4.0/dist/model-viewer.min.js"></script>
 <script type="module" src="https://cdn.jsdelivr.net/npm/ara3d@0/dist/embed.js"></script>
 <script>
 const $=id=>document.getElementById(id);
@@ -180,14 +193,36 @@ function updateModel(){
 }
 $('heightRange').addEventListener('input',updateModel);
 $('weightRange').addEventListener('input',updateModel);
+function updateExternalPreview(type){
+ const section=$('externalPreview');
+ const viewer=$('garmentViewer');
+ if(type!=='Jeans' && type!=='Shorts'){
+  section.hidden=true;
+  return;
+ }
+ section.hidden=false;
+ if(type==='Jeans'){
+  viewer.setAttribute('src','https://cdn.mint.gg/owned-artifacts/ac2ea84f3d36465e55b03bedbbb40d619b7b39b6077f999c9845125dde430896');
+  viewer.setAttribute('alt','Free blue baggy wide-leg jeans 3D preview');
+  $('externalPreviewTitle').textContent='New jeans · 3D preview';
+  $('externalPreviewNote').textContent='Baggy Wide Leg Jeans · CC0 1.0 · free for commercial use.';
+ }else{
+  viewer.setAttribute('src','https://cdn.mint.gg/owned-artifacts/123d4ee81f2c21a49dc4d26cbee12a1c2938c12d06817b6495abcae461bf7c3a');
+  viewer.setAttribute('alt','Free blue denim shorts 3D preview');
+  $('externalPreviewTitle').textContent='New shorts · 3D preview';
+  $('externalPreviewNote').textContent='Denim Shorts · CC0 1.0 · free for commercial use.';
+ }
+}
 document.querySelectorAll('.type').forEach(button=>{
  button.addEventListener('click',()=>{
   document.querySelectorAll('.type').forEach(item=>item.classList.remove('active'));
   button.classList.add('active');
   $('selectedType').textContent=button.dataset.type;
+  updateExternalPreview(button.dataset.type);
   updateModel();
  });
 });
+updateExternalPreview('Tops');
 updateModel();
 </script>
 </body>
