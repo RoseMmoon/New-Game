@@ -93,15 +93,41 @@ const norm=(v,min,max)=>clamp((v-min)/(max-min),0,1);
 let updateTimer=null,modelUrl=null;
 function selectedClothes(){
  const type=document.querySelector('.type.active')?.dataset.type||'Tops';
+ // Garment IDs below use Ara's documented separate-piece assets.
+ // Keep each outfit to one top, one bottom and shoes so switching is predictable.
  const looks={
-  'Tops':{outfit:'none',top:'silk_blouse',jacket:'none',bottom:'trousers',shoes:'heels',garmentStyles:{silk_blouse:{pattern:'solid',color:'#f2b9cc'},trousers:{pattern:'solid',color:'#343044'}}},
-  'Dresses':{outfit:'toigo_halter_dress_midi',top:'none',jacket:'none',bottom:'none',shoes:'heels',outfitTint:'#f2b9cc',outfitPattern:'solid'},
-  'Jeans':{outfit:'none',top:'oversized_tee',jacket:'none',bottom:'baggy_jeans',shoes:'sneakers',garmentStyles:{oversized_tee:{color:'#fff0f5'},baggy_jeans:{color:'#52749a'}}},
-  'Skirts':{outfit:'none',top:'silk_blouse',jacket:'none',bottom:'fitted_mini_skirt',shoes:'heels',garmentStyles:{silk_blouse:{pattern:'solid',color:'#fff0f5'},fitted_mini_skirt:{pattern:'solid',color:'#d98eae'}}},
-  'Pants':{outfit:'none',top:'silk_blouse',jacket:'none',bottom:'trousers',shoes:'heels',garmentStyles:{silk_blouse:{pattern:'solid',color:'#fff0f5'},trousers:{pattern:'solid',color:'#343044'}}},
-  'Jackets':{outfit:'none',top:'silk_blouse',jacket:'suit_jacket',bottom:'baggy_jeans',shoes:'sneakers',garmentStyles:{silk_blouse:{pattern:'solid',color:'#fff0f5'},suit_jacket:{pattern:'solid',color:'#d98eae'},baggy_jeans:{pattern:'denim',color:'#526b91'}}},
-  'Co-ord Sets':{outfit:'set_pastel_suit',top:'none',jacket:'none',bottom:'none',shoes:'heels',outfitTint:'#e8b6ca',outfitPattern:'solid'},
-  'Shorts':{outfit:'none',top:'tank_top',jacket:'none',bottom:'cargo_shorts',shoes:'sneakers',garmentStyles:{tank_top:{color:'#fff0f5'},cargo_shorts:{color:'#d9b99a'}}}
+  'Tops':{
+   outfit:'none',top:'silk_blouse',jacket:'none',bottom:'suit_trousers',shoes:'heels',
+   garmentStyles:{silk_blouse:{pattern:'solid',color:'#f2b9cc'},suit_trousers:{pattern:'solid',color:'#343044'}}
+  },
+  'Dresses':{
+   outfit:'toigo_halter_dress_midi',top:'none',jacket:'none',bottom:'none',shoes:'heels',
+   outfitTint:'#e9a9c2',outfitPattern:'solid'
+  },
+  'Jeans':{
+   outfit:'none',top:'oversized_tee',jacket:'none',bottom:'baggy_jeans',shoes:'sneakers',
+   garmentStyles:{oversized_tee:{pattern:'solid',color:'#fff0f5'},baggy_jeans:{color:'#52749a'}}
+  },
+  'Skirts':{
+   outfit:'none',top:'silk_blouse',jacket:'none',bottom:'pencil_skirt',shoes:'heels',
+   garmentStyles:{silk_blouse:{pattern:'solid',color:'#fff0f5'},pencil_skirt:{pattern:'solid',color:'#d98eae'}}
+  },
+  'Pants':{
+   outfit:'none',top:'oversized_tee',jacket:'none',bottom:'khaki_cargo_pants',shoes:'sneakers',
+   garmentStyles:{oversized_tee:{pattern:'solid',color:'#fff0f5'},khaki_cargo_pants:{pattern:'khaki',color:'#b6a184'}}
+  },
+  'Jackets':{
+   outfit:'none',top:'silk_blouse',jacket:'suit_jacket',bottom:'baggy_jeans',shoes:'heels',
+   garmentStyles:{silk_blouse:{pattern:'solid',color:'#fff0f5'},suit_jacket:{pattern:'solid',color:'#d98eae'},baggy_jeans:{color:'#526b91'}}
+  },
+  'Co-ord Sets':{
+   outfit:'set_pastel_suit',top:'none',jacket:'none',bottom:'none',shoes:'heels',
+   outfitTint:'#e8b6ca',outfitPattern:'solid'
+  },
+  'Shorts':{
+   outfit:'none',top:'tank_top',jacket:'none',bottom:'cargo_shorts',shoes:'sneakers',
+   garmentStyles:{tank_top:{pattern:'solid',color:'#fff0f5'},cargo_shorts:{pattern:'khaki',color:'#d9b99a'}}
+  }
  };
  return looks[type]||looks.Tops;
 }
@@ -145,7 +171,7 @@ function updateModel(){
    URL.revokeObjectURL(nextUrl);
    if(oldUrl)el.setAttribute('src',oldUrl);
    else el.removeAttribute('src');
-   $('modelStatus').textContent='This outfit could not load. The previous look has been kept.';
+   $('modelStatus').textContent='This clothing option is not available in the 3D library. The previous look has been kept.';
    console.error('RoseMmoon model error:',event.detail?.message||event);
   },{once:true});
   modelUrl=nextUrl;
