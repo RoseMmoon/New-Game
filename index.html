@@ -44,26 +44,13 @@ footer{text-align:center;padding:20px;color:#9b8990;font-size:11px}
 footer b{font:16px Georgia;color:var(--rose)}
 @media(max-width:500px){main{padding:18px 10px 35px}#stage{height:390px}.vtop span{font-size:10px}}
 
-.measurements{padding:18px;background:#fffafd;border-top:1px solid var(--line)}
-.measurements h2,.recommendation h2{font:19px Georgia;color:var(--rose);margin:0 0 6px}
-.measurements .help{font-size:12px;line-height:1.5;color:var(--muted);margin:0 0 14px}
-.measureGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.measureField label{display:block;margin:0 0 6px;font-size:12px}
-.measureField input{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:16px Arial;color:var(--ink);background:white}
-.measureField input:focus{outline:2px solid #d9a8bc;border-color:#c889a3}
-.measureField small{display:block;font-size:10px;color:var(--muted);margin-top:4px}
-.recommendation{padding:18px;border-top:1px solid var(--line);background:white}
-.resultSize{font:32px Georgia;color:var(--rose);margin:8px 0 4px}
-.resultText{font-size:12px;line-height:1.5;color:var(--muted)}
-.notice{font-size:11px;line-height:1.5;color:#8b7881;background:#fff5f8;border-radius:10px;padding:10px;margin-top:12px}
-@media(max-width:390px){.measureGrid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <div class="top"></div>
 <header><div class="brand">RoseMmoon<small>LET YOUR BEAUTY SPEAK</small></div></header>
 <main>
-<section class="intro"><small>VIRTUAL FITTING STUDIO</small><h1>Find your perfect fit</h1><p>Preview your shape and find a clothing size using your measurements.</p></section>
+<section class="intro"><small>VIRTUAL FITTING STUDIO</small><h1>Find your perfect fit</h1><p>Adjust the model using only height and weight.</p></section>
 <section class="panel">
 <div class="vtop"><strong>3D fitting model</strong><span>Drag to rotate · pinch to zoom</span></div>
 <div id="stage"><ara-character preset="The Female Executive" animation="idle" detail="high" zoom background="#fff3f7"></ara-character></div>
@@ -82,23 +69,7 @@ footer b{font:16px Georgia;color:var(--rose)}
 </div>
 </div>
 
-<div class="measurements" id="measurements">
-<h2>Your body measurements</h2>
-<p class="help">Use a soft measuring tape. Measure around your body without pulling it tight. Enter centimetres (cm).</p>
-<div class="measureGrid">
- <div class="measureField" id="fieldBust"><label for="bustInput">Bust (cm)</label><input id="bustInput" type="number" inputmode="decimal" min="55" max="160" step="0.5" placeholder="e.g. 88"><small>Measure around the fullest part of your bust.</small></div>
- <div class="measureField" id="fieldWaist"><label for="waistInput">Waist (cm)</label><input id="waistInput" type="number" inputmode="decimal" min="45" max="150" step="0.5" placeholder="e.g. 72"><small>Measure around your natural waist.</small></div>
- <div class="measureField" id="fieldHips"><label for="hipsInput">Hips (cm)</label><input id="hipsInput" type="number" inputmode="decimal" min="60" max="170" step="0.5" placeholder="e.g. 96"><small>Measure around the fullest part of your hips.</small></div>
- <div class="measureField" id="fieldInseam"><label for="inseamInput">Inside leg (cm)</label><input id="inseamInput" type="number" inputmode="decimal" min="45" max="100" step="0.5" placeholder="Optional"><small>From crotch to ankle, for trousers.</small></div>
-</div>
-</div>
-<div class="recommendation" aria-live="polite">
-<h2>Your size suggestion</h2>
-<div class="resultSize" id="sizeResult">Add measurements</div>
-<div class="resultText" id="sizeReason">Enter the measurements needed for your selected clothing type to see a size estimate.</div>
-<div class="notice" id="sizeNotice">Important: This is a starter size guide, not yet RoseMmoon's actual product size chart. Add each item's real bust, waist and hip measurements before using recommendations for customer orders. Height and weight alone cannot confirm clothing size.</div>
-</div>
-\n<div class="clothingTypes">
+<div class="clothingTypes">
 <h2>Choose clothing type</h2>
 <p class="clothingHint">Select what you want to try on.</p>
 <div class="typeGrid" id="typeGrid">
@@ -163,37 +134,6 @@ function selectedClothes(){
  return looks[type]||looks.Tops;
 }
 
-const sizeGuide=[
- {size:'S',bust:84,waist:68,hips:92},
- {size:'M',bust:90,waist:74,hips:98},
- {size:'L',bust:96,waist:80,hips:104},
- {size:'XL',bust:102,waist:86,hips:110},
- {size:'XXL',bust:110,waist:94,hips:118}
-];
-const categoryNeeds={
- 'Tops':['bust'], 'Dresses':['bust','waist','hips'], 'Jeans':['waist','hips'],
- 'Skirts':['waist','hips'], 'Pants':['waist','hips'], 'Jackets':['bust'],
- 'Co-ord Sets':['bust','waist','hips'], 'Shorts':['waist','hips']
-};
-const measureLabels={bust:'Bust',waist:'Waist',hips:'Hips'};
-function updateSizeRecommendation(){
- const type=document.querySelector('.type.active')?.dataset.type||'Tops';
- const needs=categoryNeeds[type]||['bust','waist','hips'];
- ['bust','waist','hips','inseam'].forEach(key=>{
-  const field=$('field'+key[0].toUpperCase()+key.slice(1));
-  if(field)field.style.display=needs.includes(key)||key==='inseam'&&['Jeans','Pants'].includes(type)?'block':'none';
- });
- const vals={bust:Number($('bustInput').value),waist:Number($('waistInput').value),hips:Number($('hipsInput').value)};
- const missing=needs.filter(k=>!vals[k]||vals[k]<=0);
- if(missing.length){$('sizeResult').textContent='Add measurements';$('sizeReason').textContent='Please enter '+missing.map(k=>measureLabels[k].toLowerCase()).join(', ')+' to estimate your '+type.toLowerCase()+' size.';return;}
- const fit=sizeGuide.find(row=>needs.every(k=>vals[k]<=row[k]));
- if(!fit){$('sizeResult').textContent='Outside guide';$('sizeReason').textContent='Your measurements are above this starter chart. Please check the actual product measurements before choosing a size.';return;}
- const close=needs.filter(k=>vals[k]>fit[k]-3);
- $('sizeResult').textContent='Suggested size '+fit.size;
- $('sizeReason').textContent='Based on '+needs.map(k=>measureLabels[k].toLowerCase()+' '+vals[k]+' cm').join(', ')+'. '+(close.length?'Some measurements are close to the upper limit; check the product chart for a comfortable fit.':'Your entered measurements fall within this starter size range.')+(type==='Jeans'||type==='Pants'?' Use the inside-leg measurement and product length to check trouser length.':'');
-}
-['bustInput','waistInput','hipsInput','inseamInput'].forEach(id=>$(id).addEventListener('input',updateSizeRecommendation));
-
 function updateModel(){
  const inches=Number($('heightRange').value);
  const kg=Number($('weightRange').value);
@@ -238,11 +178,9 @@ document.querySelectorAll('.type').forEach(button=>{
   document.querySelectorAll('.type').forEach(item=>item.classList.remove('active'));
   button.classList.add('active');
   $('selectedType').textContent=button.dataset.type;
-  updateSizeRecommendation();
   updateModel();
  });
 });
-updateSizeRecommendation();
 updateModel();
 </script>
 </body>
