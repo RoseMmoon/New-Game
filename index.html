@@ -138,15 +138,15 @@ function updateModel(){
   // Height and weight are the only body-shape adjustments.
  };
  const looks={
-  casual:{preset:"The Female Executive",params:{heritage:"Caucasian",gender:0,ageYears:23,garmentStyles:{}} ,colors:{outfit:"#f4e9e8",shoes:"#d9c4b6"}},
-  street:{preset:"The Gamer",params:{heritage:"Caucasian",gender:0,ageYears:23},colors:{outfit:"#e8d9f2",shoes:"#ffffff"}},
-  summer:{preset:"The Female Executive",params:{heritage:"Caucasian",gender:0,ageYears:23},colors:{outfit:"#f5c9d7",shoes:"#ffffff"}},
-  dress:{preset:"The Bride",params:{heritage:"Caucasian",gender:0,ageYears:23},colors:{outfit:"#f0b8ce",shoes:"#f5e8ee"}},
-  chic:{preset:"The Female Executive",params:{heritage:"Caucasian",gender:0,ageYears:23},colors:{outfit:"#ead9c7",shoes:"#8b536b"}},
-  party:{preset:"The Bride",params:{heritage:"Caucasian",gender:0,ageYears:23},colors:{outfit:"#9b315f",shoes:"#d7b36d"}}
+  casual:{params:{outfit:"none",top:"oversized_tee",bottom:"baggy_jeans",shoes:"sneakers",garmentStyles:{oversized_tee:{pattern:"solid",color:"#f4e9ed"},baggy_jeans:{pattern:"denim",color:"#52749b"}}}},
+  street:{params:{outfit:"none",top:"oversized_tee",bottom:"baggy_jeans",shoes:"sneakers",garmentStyles:{oversized_tee:{pattern:"solid",color:"#29242d"},baggy_jeans:{pattern:"denim",color:"#9a9aab"},sneakers:{pattern:"solid",color:"#ffffff"}}}},
+  summer:{params:{outfit:"none",top:"tank_top",bottom:"cargo_shorts",shoes:"sandals",garmentStyles:{tank_top:{pattern:"solid",color:"#f3c4d4"},cargo_shorts:{pattern:"solid",color:"#e9dfce"}}}},
+  dress:{params:{outfit:"toigo_halter_dress_midi",shoes:"heels",outfitTint:"#eeb8cc",outfitPattern:"solid"}},
+  chic:{params:{outfit:"none",top:"silk_blouse",bottom:"fitted_mini_skirt",shoes:"heels",garmentStyles:{silk_blouse:{pattern:"solid",color:"#f5eee6"},fitted_mini_skirt:{pattern:"solid",color:"#9d526f"}}}},
+  party:{params:{outfit:"set_cocktail_dress",shoes:"heels",outfitTint:"#9b315f",outfitPattern:"solid"}}
  };
  const look=looks[$('outfitPreset')?.value||"casual"];
- const character={kind:"ara-character",version:1,preset:look.preset,params:{...params,...look.params},colors:look.colors};
+ const character={kind:"ara-character",version:1,preset:"The Female Executive",params:{...params,gender:0,ageYears:23,african:0,asian:0,caucasian:1,makeup:.45,lipstick:"pink",eyeMakeup:"soft",earrings:"small_hoops",...look.params}};
  clearTimeout(araUpdateTimer);
  araUpdateTimer=setTimeout(()=>{
   const el=stage.querySelector('ara-character');
