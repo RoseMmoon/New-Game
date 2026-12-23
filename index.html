@@ -25,7 +25,7 @@ function buildModel(){
  function ellipsoid(name,pos,scale,mat,seg=32){const m=new THREE.Mesh(new THREE.SphereGeometry(1,seg,24),mat);m.name=name;m.position.set(...pos);m.scale.set(...scale);m.castShadow=true;m.receiveShadow=true;model.add(m);return m}
  function tube(name,points,radii,mat,segments=24){
   const curve=new THREE.CatmullRomCurve3(points.map(p=>new THREE.Vector3(...p)));
-  const frames=curve.computeFrenetFrames(segments,false),verts=[],indices=[],sides=16;
+  const frames=curve.computeFrenetFrames(segments,false),verts=[],indices=[],sides=32;
   for(let i=0;i<=segments;i++){const t=i/segments,p=curve.getPointAt(t),idx=t*(radii.length-1),lo=Math.floor(idx),f=idx-lo,r=THREE.MathUtils.lerp(radii[lo],radii[Math.min(lo+1,radii.length-1)],f);
    for(let j=0;j<=sides;j++){const a=j/sides*Math.PI*2,n=frames.normals[i].clone().multiplyScalar(Math.cos(a)).addScaledVector(frames.binormals[i],Math.sin(a));verts.push(p.x+n.x*r,p.y+n.y*r,p.z+n.z*r)}
   }
@@ -60,20 +60,20 @@ function buildModel(){
   ellipsoid('ear',[s*.112,1.99,0],[.018,.035,.022],skin,16);
  }
  ellipsoid('nose',[0,1.995,.112],[.012,.024,.014],skin,16);
- // Arms follow a natural slight bend, with rounded shoulder and elbow joints.
+ // Continuous, smoothly tapered limbs: no separate elbow or knee pieces.
  for(const s of [-1,1]){
-  ellipsoid('shoulder',[s*.19,1.62,0],[.075,.095,.078],skin);
-  tube('upper arm',[[s*.19,1.62,0],[s*.245,1.48,.005],[s*.275,1.34,.012]],[.061,.052,.043],skin,20);
-  ellipsoid('elbow',[s*.275,1.34,.012],[.045,.05,.045],skin,20);
-  tube('forearm',[[s*.275,1.34,.012],[s*.29,1.18,.02],[s*.30,1.03,.025]],[.043,.036,.027],skin,20);
-  ellipsoid('hand',[s*.30,.985,.027],[.035,.065,.022],skin,20);
-  for(let f=0;f<4;f++)tube('finger',[[s*(.278+f*.014),.96,.03],[s*(.278+f*.014),.91,.035]],[.009,.006],skin,8);
-  // Legs with rounded thighs, knees, calves and ankles.
-  tube('thigh',[[s*.105,.83,0],[s*.112,.67,.008],[s*.115,.48,.012]],[.09,.082,.06],skin,24);
-  ellipsoid('knee',[s*.115,.45,.012],[.061,.065,.06],skin);
-  tube('calf',[[s*.115,.44,.012],[s*.12,.27,.005],[s*.12,.105,0]],[.057,.049,.032],skin,24);
-  ellipsoid('ankle',[s*.12,.095,0],[.034,.055,.036],skin);
-  ellipsoid('shoe',[s*.12,.045,.055],[.052,.035,.105],shoeMat);
+  tube('continuous arm',[
+   [s*.16,1.65,0],[s*.205,1.61,.002],[s*.245,1.49,.006],
+   [s*.272,1.35,.012],[s*.287,1.20,.018],[s*.30,1.04,.024],[s*.30,.99,.027]
+  ],[.058,.057,.051,.043,.038,.029,.024],skin,56);
+  ellipsoid('hand',[s*.30,.975,.028],[.033,.055,.022],skin,24);
+  for(let f=0;f<4;f++)tube('finger',[[s*(.278+f*.014),.95,.03],[s*(.278+f*.014),.91,.035]],[.008,.005],skin,12);
+  tube('continuous leg',[
+   [s*.105,.91,0],[s*.108,.82,.002],[s*.112,.70,.006],
+   [s*.115,.56,.01],[s*.116,.45,.012],[s*.118,.32,.008],
+   [s*.12,.19,.003],[s*.12,.105,0]
+  ],[.082,.087,.083,.068,.058,.051,.041,.031],skin,64);
+  ellipsoid('shoe',[s*.12,.045,.055],[.052,.035,.105],shoeMat,28);
  }
  // Fitted dress built from a smooth custom profile, not a circular lathe.
  const dressRings=[[.72,.205,.135],[.82,.20,.13],[.94,.17,.115],[1.08,.15,.108],[1.22,.155,.112],[1.38,.19,.13],[1.50,.20,.125],[1.61,.16,.105],[1.70,.12,.09]];
