@@ -150,18 +150,8 @@ function updateModel(){
  $('heightValue').textContent=Math.floor(inches/12)+' ft '+(inches%12)+' in';
  $('weightValue').textContent=kg+' kg';
  const params={
-  gender:0,
-  ageYears:25,
   height:norm(inches*2.54,145,180),
   weight:norm(kg,35,100),
-  african:0,
-  asian:0,
-  caucasian:1,
-  skin:'young_caucasian_female',
-  hair:'long01',
-  makeup:0.3,
-  lipstick:'pink',
-  earrings:'pearl_drops',
   ...selectedClothes()
  };
  const character={kind:'ara-character',version:1,preset:'The Female Executive',params};
