@@ -53,6 +53,7 @@ footer b{font:16px Georgia;color:var(--rose)}
 <section class="panel">
 <div class="vtop"><strong>3D fitting model</strong><span>Drag to rotate · pinch to zoom</span></div>
 <div id="stage"><ara-character preset="The Female Executive" animation="idle" detail="high" zoom background="#fff3f7"></ara-character></div>
+<div id="modelStatus" role="status" aria-live="polite" style="padding:8px 14px;text-align:center;font-size:11px;color:#8b7881;background:#fffafd">Loading 3D model…</div>
 <div class="controls">
 <h2>Adjust your model</h2>
 <div class="rangeControl">
@@ -89,15 +90,15 @@ footer b{font:16px Georgia;color:var(--rose)}
 const $=id=>document.getElementById(id);
 const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
 const norm=(v,min,max)=>clamp((v-min)/(max-min),0,1);
-let updateTimer=null,modelUrl=null,previousUrl=null;
+let updateTimer=null,modelUrl=null;
 function selectedClothes(){
  const type=document.querySelector('.type.active')?.dataset.type||'Tops';
  const looks={
-  'Tops':{outfit:'none',top:'silk_blouse',jacket:'none',bottom:'trousers',shoes:'sneakers',garmentStyles:{silk_blouse:{pattern:'solid',color:'#f2b9cc'},trousers:{pattern:'solid',color:'#343044'}}},
+  'Tops':{outfit:'none',top:'silk_blouse',jacket:'none',bottom:'trousers',shoes:'heels',garmentStyles:{silk_blouse:{pattern:'solid',color:'#f2b9cc'},trousers:{pattern:'solid',color:'#343044'}}},
   'Dresses':{outfit:'toigo_halter_dress_midi',top:'none',jacket:'none',bottom:'none',shoes:'heels',outfitTint:'#f2b9cc',outfitPattern:'solid'},
   'Jeans':{outfit:'none',top:'oversized_tee',jacket:'none',bottom:'baggy_jeans',shoes:'sneakers',garmentStyles:{oversized_tee:{pattern:'solid',color:'#f2b9cc'},baggy_jeans:{pattern:'denim',color:'#526b91'}}},
   'Skirts':{outfit:'none',top:'silk_blouse',jacket:'none',bottom:'fitted_mini_skirt',shoes:'heels',garmentStyles:{silk_blouse:{pattern:'solid',color:'#fff0f5'},fitted_mini_skirt:{pattern:'solid',color:'#d98eae'}}},
-  'Pants':{outfit:'none',top:'silk_blouse',jacket:'none',bottom:'trousers',shoes:'sneakers',garmentStyles:{silk_blouse:{pattern:'solid',color:'#fff0f5'},trousers:{pattern:'solid',color:'#343044'}}},
+  'Pants':{outfit:'none',top:'silk_blouse',jacket:'none',bottom:'trousers',shoes:'heels',garmentStyles:{silk_blouse:{pattern:'solid',color:'#fff0f5'},trousers:{pattern:'solid',color:'#343044'}}},
   'Jackets':{outfit:'none',top:'silk_blouse',jacket:'suit_jacket',bottom:'baggy_jeans',shoes:'sneakers',garmentStyles:{silk_blouse:{pattern:'solid',color:'#fff0f5'},suit_jacket:{pattern:'solid',color:'#d98eae'},baggy_jeans:{pattern:'denim',color:'#526b91'}}},
   'Co-ord Sets':{outfit:'set_pastel_suit',top:'none',jacket:'none',bottom:'none',shoes:'heels',outfitTint:'#e8b6ca',outfitPattern:'solid'},
   'Shorts':{outfit:'none',top:'tank_top',jacket:'none',bottom:'cargo_shorts',shoes:'sneakers',garmentStyles:{tank_top:{pattern:'solid',color:'#f2b9cc'},cargo_shorts:{pattern:'solid',color:'#e8d9c9'}}}
@@ -109,23 +110,47 @@ function updateModel(){
  const kg=Number($('weightRange').value);
  $('heightValue').textContent=Math.floor(inches/12)+' ft '+(inches%12)+' in';
  $('weightValue').textContent=kg+' kg';
- const params={gender:0,ageYears:25,height:norm(inches*2.54,145,180),weight:norm(kg,35,100),african:0,asian:0,caucasian:1,makeup:0.35,lipstick:'pink',...selectedClothes()};
+ const params={
+  gender:0,
+  ageYears:25,
+  height:norm(inches*2.54,145,180),
+  weight:norm(kg,35,100),
+  african:0,
+  asian:0,
+  caucasian:1,
+  skin:'young_caucasian_female',
+  hair:'long01',
+  makeup:0.3,
+  lipstick:'pink',
+  earrings:'pearl_drops',
+  ...selectedClothes()
+ };
  const character={kind:'ara-character',version:1,preset:'The Female Executive',params};
  clearTimeout(updateTimer);
  updateTimer=setTimeout(()=>{
   const el=document.querySelector('#stage ara-character');
   if(!el)return;
+  $('modelStatus').textContent='Changing outfit…';
   const blob=new Blob([JSON.stringify(character)],{type:'application/json'});
-  previousUrl=modelUrl;
-  modelUrl=URL.createObjectURL(blob);
-  el.setAttribute('src',modelUrl);
+  const nextUrl=URL.createObjectURL(blob);
+  const oldUrl=modelUrl;
   el.addEventListener('load',()=>{
-   if(previousUrl){URL.revokeObjectURL(previousUrl);previousUrl=null}
+   if(modelUrl!==nextUrl)return;
+   if(oldUrl)URL.revokeObjectURL(oldUrl);
+   $('modelStatus').textContent='Outfit ready';
   },{once:true});
   el.addEventListener('error',event=>{
-   console.error('RoseMmoon outfit error:',event.detail?.message||'Could not load selected outfit');
+   if(modelUrl!==nextUrl){URL.revokeObjectURL(nextUrl);return}
+   modelUrl=oldUrl;
+   URL.revokeObjectURL(nextUrl);
+   if(oldUrl)el.setAttribute('src',oldUrl);
+   else el.removeAttribute('src');
+   $('modelStatus').textContent='This outfit could not load. The previous look has been kept.';
+   console.error('RoseMmoon model error:',event.detail?.message||event);
   },{once:true});
- },350);
+  modelUrl=nextUrl;
+  el.setAttribute('src',nextUrl);
+ },400);
 }
 $('heightRange').addEventListener('input',updateModel);
 $('weightRange').addEventListener('input',updateModel);
