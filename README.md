@@ -1,23 +1,14 @@
-# New-Game — Three.js
+# RoseMmoon Virtual Size Studio
 
-A fresh, modular Three.js browser-game starter. Existing project files are not replaced by this starter.
+A responsive, single-page size-model demo for RoseMmoon Fashion.
 
-## Run
-Open this repository with a local development server (for example VS Code Live Server). ES modules and GLB loading should be tested over HTTP, not by opening the HTML file directly.
+## Features
+- XS, S, M, L, XL and XXL sample virtual model sizes
+- Height, bust, waist and hip measurements in centimetres
+- Interactive size selection and outfit preview
+- Responsive layout for phones and desktop
 
-## Controls
-- W / A / S / D or arrow keys: move the placeholder player
-- H: hide/show the status label
+## Important
+The measurements are starter examples, not official size standards. Replace them with measurements from real fit models and the actual garment measurements before using this tool for customer size recommendations.
 
-## Structure
-- `index.html`: browser entry page and import map
-- `src/main.js`: app bootstrap and render loop
-- `src/world/`: terrain, roads, sky and lighting
-- `src/player/`: player and keyboard controls
-- `src/camera/`: game camera
-- `src/buildings/`: GLB shop loader
-- `src/systems/`: reusable game systems
-- `src/ui/`: interface logic
-- `assets/`: add Blender-exported GLB models and textures here
-
-Three.js is loaded from jsDelivr using an import map. Keep each feature in its own module as the game grows.
+Open `index.html` locally or enable GitHub Pages from the `main` branch, root folder.
