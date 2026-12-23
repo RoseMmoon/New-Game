@@ -102,31 +102,32 @@ const norm=(v,min,max)=>clamp((v-min)/(max-min),0,1);
 let updateTimer=null,modelUrl=null;
 function selectedClothes(){
  const type=document.querySelector('.type.active')?.dataset.type||'Blouses';
- // Only use garment IDs listed in Ara's documented clothing library.
+ // Use only garment pieces explicitly listed in Ara's clothing documentation.
+ // Do not send outfit:'none': separate garments are selected through top/bottom/jacket.
  const looks={
-  'Blouses':{outfit:'none',top:'silk_blouse',jacket:'none',bottom:'suit_trousers',shoes:'heels',
+  'Blouses':{top:'silk_blouse',jacket:null,bottom:'suit_trousers',shoes:'heels',
    garmentStyles:{silk_blouse:{pattern:'solid',color:'#f2b9cc'},suit_trousers:{pattern:'solid',color:'#343044'}}},
-  'T-shirts':{outfit:'none',top:'oversized_tee',jacket:'none',bottom:'baggy_jeans',shoes:'sneakers',
+  'T-shirts':{top:'oversized_tee',jacket:null,bottom:'baggy_jeans',shoes:'sneakers',
    garmentStyles:{oversized_tee:{pattern:'solid',color:'#fff0f5'},baggy_jeans:{color:'#52749a'}}},
-  'Tank Tops':{outfit:'none',top:'tank_top',jacket:'none',bottom:'khaki_cargo_pants',shoes:'sneakers',
+  'Tank Tops':{top:'tank_top',jacket:null,bottom:'khaki_cargo_pants',shoes:'sneakers',
    garmentStyles:{tank_top:{pattern:'solid',color:'#f4bfd2'},khaki_cargo_pants:{color:'#b6a184'}}},
-  'Casual Shirts':{outfit:'none',top:'resort_shirt',jacket:'none',bottom:'baggy_jeans',shoes:'sneakers',
-   garmentStyles:{resort_shirt:{pattern:'solid',color:'#e9b7c9'},baggy_jeans:{color:'#52749a'}}},
-  'Sports Tops':{outfit:'none',top:'football_shirt',jacket:'none',bottom:'baggy_jeans',shoes:'sneakers',
+  'Casual Shirts':{top:'silk_blouse',jacket:null,bottom:'baggy_jeans',shoes:'sneakers',
+   garmentStyles:{silk_blouse:{pattern:'solid',color:'#e9b7c9'},baggy_jeans:{color:'#52749a'}}},
+  'Sports Tops':{top:'football_shirt',jacket:null,bottom:'baggy_jeans',shoes:'sneakers',
    garmentStyles:{football_shirt:{pattern:'solid',color:'#d98eae'},baggy_jeans:{color:'#52749a'}}},
-  'Jeans':{outfit:'none',top:'oversized_tee',jacket:'none',bottom:'baggy_jeans',shoes:'sneakers',
+  'Jeans':{top:'oversized_tee',jacket:null,bottom:'baggy_jeans',shoes:'sneakers',
    garmentStyles:{oversized_tee:{pattern:'solid',color:'#fff0f5'},baggy_jeans:{color:'#52749a'}}},
-  'Cargo Pants':{outfit:'none',top:'tank_top',jacket:'none',bottom:'khaki_cargo_pants',shoes:'sneakers',
+  'Cargo Pants':{top:'tank_top',jacket:null,bottom:'khaki_cargo_pants',shoes:'sneakers',
    garmentStyles:{tank_top:{pattern:'solid',color:'#fff0f5'},khaki_cargo_pants:{color:'#b6a184'}}},
-  'Formal Pants':{outfit:'none',top:'silk_blouse',jacket:'none',bottom:'suit_trousers',shoes:'heels',
+  'Formal Pants':{top:'silk_blouse',jacket:null,bottom:'suit_trousers',shoes:'heels',
    garmentStyles:{silk_blouse:{pattern:'solid',color:'#f2b9cc'},suit_trousers:{pattern:'solid',color:'#343044'}}},
-  'Skirts':{outfit:'none',top:'silk_blouse',jacket:'none',bottom:'pencil_skirt',shoes:'heels',
+  'Skirts':{top:'silk_blouse',jacket:null,bottom:'pencil_skirt',shoes:'heels',
    garmentStyles:{silk_blouse:{pattern:'solid',color:'#fff0f5'},pencil_skirt:{pattern:'solid',color:'#d98eae'}}},
-  'Shorts':{outfit:'none',top:'tank_top',jacket:'none',bottom:'cargo_shorts',shoes:'sneakers',
-   garmentStyles:{tank_top:{pattern:'solid',color:'#fff0f5'},cargo_shorts:{pattern:'solid',color:'#d9b99a'}}},
-  'Jackets':{outfit:'none',top:'silk_blouse',jacket:'suit_jacket',bottom:'baggy_jeans',shoes:'heels',
+  'Shorts':{top:'tank_top',jacket:null,bottom:'cargo_shorts',shoes:'sneakers',
+   garmentStyles:{tank_top:{pattern:'solid',color:'#fff0f5'},cargo_shorts:{color:'#d9b99a'}}},
+  'Jackets':{top:'silk_blouse',jacket:'suit_jacket',bottom:'baggy_jeans',shoes:'heels',
    garmentStyles:{silk_blouse:{pattern:'solid',color:'#fff0f5'},suit_jacket:{pattern:'solid',color:'#d98eae'},baggy_jeans:{color:'#526b91'}}},
-  'Overcoats':{outfit:'none',top:'silk_blouse',jacket:'long_overcoat',bottom:'suit_trousers',shoes:'heels',
+  'Overcoats':{top:'silk_blouse',jacket:'long_overcoat',bottom:'suit_trousers',shoes:'heels',
    garmentStyles:{silk_blouse:{pattern:'solid',color:'#fff0f5'},long_overcoat:{pattern:'solid',color:'#c987a2'},suit_trousers:{pattern:'solid',color:'#343044'}}}
  };
  return looks[type]||looks.Blouses;
