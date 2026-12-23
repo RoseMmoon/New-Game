@@ -32,6 +32,14 @@ label{font-size:13px;color:var(--muted)}
 .rangeHead strong{font-size:15px;color:var(--rose)}
 input[type=range]{width:100%;height:27px;padding:0;border:0;background:transparent;accent-color:var(--rose);touch-action:pan-y}
 .rangeEnds{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:-2px}
+.clothingTypes{padding:18px;background:#fff;border-top:1px solid var(--line)}
+.clothingTypes h2{font:19px Georgia;color:var(--rose);margin:0 0 5px}
+.clothingHint{font-size:12px;color:var(--muted);margin:0 0 13px}
+.typeGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.type{min-height:43px;border:1px solid #ecd8e1;border-radius:12px;background:#fff9fb;color:var(--rose);font-size:13px;font-weight:600;padding:10px;cursor:pointer}
+.type.active{background:#f7e6ee;border-color:#c889a3;box-shadow:inset 0 0 0 1px #c889a3}
+.selectedType{font-size:12px;color:var(--muted);margin-top:12px}
+.selectedType strong{color:var(--rose)}
 footer{text-align:center;padding:20px;color:#9b8990;font-size:11px}
 footer b{font:16px Georgia;color:var(--rose)}
 @media(max-width:500px){main{padding:18px 10px 35px}#stage{height:390px}.vtop span{font-size:10px}}
@@ -57,6 +65,21 @@ footer b{font:16px Georgia;color:var(--rose)}
 <input id="weightRange" type="range" min="35" max="100" step="1" value="55">
 <div class="rangeEnds"><span>35 kg</span><span>100 kg</span></div>
 </div>
+</div>
+<div class="clothingTypes">
+<h2>Choose clothing type</h2>
+<p class="clothingHint">Select what you want to try on.</p>
+<div class="typeGrid" id="typeGrid">
+<button type="button" class="type active" data-type="Tops">Tops</button>
+<button type="button" class="type" data-type="Dresses">Dresses</button>
+<button type="button" class="type" data-type="Jeans">Jeans</button>
+<button type="button" class="type" data-type="Skirts">Skirts</button>
+<button type="button" class="type" data-type="Pants">Pants</button>
+<button type="button" class="type" data-type="Jackets">Jackets</button>
+<button type="button" class="type" data-type="Co-ord Sets">Co-ord Sets</button>
+<button type="button" class="type" data-type="Shorts">Shorts</button>
+</div>
+<div class="selectedType">Selected: <strong id="selectedType">Tops</strong></div>
 </div>
 </section>
 </main>
@@ -87,6 +110,13 @@ function updateModel(){
 }
 $('heightRange').addEventListener('input',updateModel);
 $('weightRange').addEventListener('input',updateModel);
+document.querySelectorAll('.type').forEach(button=>{
+ button.addEventListener('click',()=>{
+  document.querySelectorAll('.type').forEach(item=>item.classList.remove('active'));
+  button.classList.add('active');
+  $('selectedType').textContent=button.dataset.type;
+ });
+});
 updateModel();
 </script>
 </body>
