@@ -120,24 +120,24 @@ function updateModel(){
  const params={
   height:norm(inches*2.54,145,180),
   weight:norm(kg,35,100),
-  // Soft, cute, anime-inspired styling using Ara's supported character controls.
-  skin:'young_caucasian_female',
-  skinTint:'#ffffff',
+  // Korean-inspired styling: Asian skin preset, dark eyes and glossy black hair.
+  skin:'young_asian_female',
+  skinTint:'#f4dfd2',
   african:0,
-  asian:0,
-  caucasian:1,
-  eyes:'ice',
+  asian:1,
+  caucasian:0,
+  eyes:'dark_brown',
   hair:'long01',
-  hairTint:'#3b2630',
+  hairTint:'#171318',
   eyelashes:'eyelashes04',
-  makeup:0.22,
+  makeup:0.16,
   lipstick:'pink',
   eyeMakeup:'soft',
   attractiveness:0.95,
   expression:'happy',
   ...selectedClothes()
  };
- const character={kind:'ara-character',version:1,preset:'The Bride',newFace:8,params};
+ const character={kind:'ara-character',version:1,preset:'The Bride',newFace:21,params};
  clearTimeout(updateTimer);
  updateTimer=setTimeout(()=>{
   const el=document.querySelector('#stage ara-character');
