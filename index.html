@@ -83,18 +83,13 @@ footer b{font:16px Georgia;color:var(--rose)}
 </div>
 
 <div class="sizePanel" aria-labelledby="sizeHeading">
- <h2 id="sizeHeading">Find your recommended size</h2>
- <p class="clothingHint">Enter your body measurements in centimetres. Height and weight alone are not used to guess clothing size.</p>
- <div class="measureGrid">
-  <label>Bust (cm)<input id="bustInput" type="number" min="60" max="150" placeholder="e.g.  bust"></label>
-  <label>Waist (cm)<input id="waistInput" type="number" min="45" max="140" placeholder="e.g.  waist"></label>
-  <label>Hips (cm)<input id="hipInput" type="number" min="65" max="160" placeholder="e.g.  hips"></label>
- </div>
+ <h2 id="sizeHeading">Your estimated clothing size</h2>
+ <p class="clothingHint">Your recommendation updates automatically using your height and weight.</p>
  <div class="sizeResult" id="sizeResult" aria-live="polite">
-  <strong>Enter your measurements</strong>
-  <span>Add bust, waist and hips to see your suggested size.</span>
+  <strong>Estimated size: M</strong>
+  <span>Change the height and weight sliders above to update your estimate.</span>
  </div>
- <p class="sizeNote">Starter size guide only — provisional until RoseMmoon’s actual garment measurements and size chart are added. For the best fit, compare each garment’s own chart.</p>
+ <p class="sizeNote">Height and weight can only give a rough estimate, not a guaranteed clothing fit. Body shape and each garment’s cut can change the size you need.</p>
 </div>
 
 <div class="clothingTypes">
@@ -192,53 +187,32 @@ function updateModel(){
   el.setAttribute('src',nextUrl);
  },650);
 }
-// Provisional RoseMmoon starter chart (cm). Replace with the brand's measured garment chart.
-const sizeChart=[
- {size:'XS',bust:[78,82],waist:[60,64],hips:[86,90]},
- {size:'S',bust:[83,87],waist:[65,69],hips:[91,95]},
- {size:'M',bust:[88,92],waist:[70,74],hips:[96,100]},
- {size:'L',bust:[93,99],waist:[75,81],hips:[101,107]},
- {size:'XL',bust:[100,107],waist:[82,89],hips:[108,115]},
- {size:'XXL',bust:[108,116],waist:[90,98],hips:[116,124]}
-];
+// Rough size estimate from height and weight only. This is not a body-measurement fit calculation.
 function recommendSize(){
- const bust=Number($('bustInput').value), waist=Number($('waistInput').value), hips=Number($('hipInput').value);
- const fields=[['bust',bust],['waist',waist],['hips',hips]];
- const result=$('sizeResult');
- if(fields.some(([key,value])=>!Number.isFinite(value)||value<=0)){
-  result.innerHTML='<strong>Enter all three measurements</strong><span>Measure around the fullest part of your bust and hips, and the narrowest part of your waist.</span>';
-  return;
- }
- const type=document.querySelector('.type.active')?.dataset.type||'Silk Blouse';
- const keys=type==='Oversized Tee'?['bust']:type==='Silk Blouse'?['bust','waist']:['bust','waist','hips'];
- const ranked=sizeChart.map(row=>{
-  let score=0, outside=0;
-  keys.forEach(key=>{
-   const value=key==='bust'?bust:key==='waist'?waist:hips;
-   const [lo,hi]=row[key],mid=(lo+hi)/2,half=(hi-lo)/2||1;
-   const delta=Math.abs(value-mid)/half;
-   score+=delta;
-   if(value<lo||value>hi)outside++;
-  });
-  return {...row,score:score/keys.length,outside};
- }).sort((a,b)=>a.outside-b.outside||a.score-b.score);
- const best=ranked[0];
- const fit=best.outside===0?'Within the starter chart range':best.score<1.8?'Closest available size — check the garment measurements':'Measurements fall outside the starter chart; consider custom sizing or a larger/smaller range.';
- result.innerHTML='<strong>Suggested size: '+best.size+'</strong><span>'+fit+'. Based on '+keys.join(', ')+'. If you are between sizes, choose the larger size for a relaxed fit.</span>';
+ const heightCm=Number($('heightRange').value)*2.54;
+ const weightKg=Number($('weightRange').value);
+ const bmi=weightKg/((heightCm/100)**2);
+ let size='M', note='A rough starting estimate. Check the garment fit before ordering.';
+ if(bmi<18.5){size='XS';note='A rough estimate for a slimmer build; consider S if you prefer a relaxed fit.';}
+ else if(bmi<20.5){size='S';}
+ else if(bmi<23){size='M';}
+ else if(bmi<26){size='L';}
+ else if(bmi<30){size='XL';}
+ else {size='XXL';note='A rough estimate only; the available size range may not match every body shape.';}
+ $('sizeResult').innerHTML='<strong>Estimated size: '+size+'</strong><span>'+note+' This estimate uses height and weight only.</span>';
 }
-['bustInput','waistInput','hipInput'].forEach(id=>$(id).addEventListener('input',recommendSize));
-$('heightRange').addEventListener('input',updateModel);
-$('weightRange').addEventListener('input',updateModel);
+$('heightRange').addEventListener('input',()=>{updateModel();recommendSize();});
+$('weightRange').addEventListener('input',()=>{updateModel();recommendSize();});
 document.querySelectorAll('.type').forEach(button=>{
  button.addEventListener('click',()=>{
   document.querySelectorAll('.type').forEach(item=>item.classList.remove('active'));
   button.classList.add('active');
   $('selectedType').textContent=button.dataset.type;
   updateModel();
-  recommendSize();
  });
 });
 updateModel();
+recommendSize();
 </script>
 </body>
 </html>
