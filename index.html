@@ -120,20 +120,23 @@ function updateModel(){
  const params={
   height:norm(inches*2.54,145,180),
   weight:norm(kg,35,100),
-  // Korean-inspired styling: Asian skin preset, dark eyes and glossy black hair.
-  skin:'young_asian_female',
-  skinTint:'#f4dfd2',
+  // Explicit adult female + Asian heritage. Let Ara select its matching photo skin.
+  gender:0,
+  age:0.5,
   african:0,
   asian:1,
   caucasian:0,
-  eyes:'dark_brown',
+  skin:'auto',
+  skinTint:'#f6e8df',
+  eyes:'darkbrown',
+  eyebrows:'eyebrow010',
   hair:'long01',
   hairTint:'#171318',
-  eyelashes:'eyelashes04',
-  makeup:0.16,
+  eyelashes:'eyelashes02',
+  makeup:0.08,
   lipstick:'pink',
   eyeMakeup:'soft',
-  attractiveness:0.95,
+  attractiveness:0.82,
   expression:'happy',
   ...selectedClothes()
  };
