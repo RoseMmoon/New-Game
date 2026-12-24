@@ -120,9 +120,29 @@ function updateModel(){
  const params={
   height:norm(inches*2.54,145,180),
   weight:norm(kg,35,100),
+  // Soft, cute, anime-inspired styling using Ara's supported character controls.
+  skin:'young_caucasian_female',
+  skinTint:'#ffffff',
+  african:0,
+  asian:0,
+  caucasian:1,
+  eyes:'ice',
+  hair:'long01',
+  hairTint:'#3b2630',
+  eyelashes:'eyelashes04',
+  makeup:0.38,
+  lipstick:'pink',
+  eyeMakeup:'soft',
+  attractiveness:0.85,
+  expression:'happy',
+  modifiers:{
+   'eyes/eye-scale':0.22,
+   'head/head-round':0.18,
+   'mouth/mouth-scale-vert':0.08
+  },
   ...selectedClothes()
  };
- const character={kind:'ara-character',version:1,preset:'The Female Executive',params};
+ const character={kind:'ara-character',version:1,preset:'The Female Executive',newFace:8,params};
  clearTimeout(updateTimer);
  updateTimer=setTimeout(()=>{
   const el=document.querySelector('#stage ara-character');
