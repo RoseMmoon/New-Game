@@ -43,6 +43,16 @@ input[type=range]{width:100%;height:27px;padding:0;border:0;background:transpare
 .type.active{background:#f7e6ee;border-color:#c889a3;box-shadow:inset 0 0 0 1px #c889a3}
 .selectedType{font-size:12px;color:var(--muted);margin-top:12px}
 .selectedType strong{color:var(--rose)}
+.sizePanel{padding:18px;background:#fff;border-top:1px solid var(--line)}
+.sizePanel h2{font:19px Georgia;color:var(--rose);margin:0 0 7px}
+.measureGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.measureGrid label{display:block;font-size:12px;color:var(--muted)}
+.measureGrid input{display:block;width:100%;min-width:0;margin-top:6px;padding:12px 9px;border:1px solid #ead5df;border-radius:10px;background:#fffafd;color:var(--ink);font-size:15px}
+.sizeResult{margin-top:13px;padding:14px;border:1px solid #e8cfda;border-radius:12px;background:#fff8fb;display:grid;gap:5px}
+.sizeResult strong{font:21px Georgia;color:var(--rose)}
+.sizeResult span{font-size:12px;line-height:1.5;color:var(--muted)}
+.sizeNote{font-size:11px;line-height:1.5;color:#9b8990;margin:10px 0 0}
+@media(max-width:420px){.measureGrid{grid-template-columns:1fr 1fr}.measureGrid label:last-child{grid-column:1/-1}}
 footer{text-align:center;padding:20px;color:#9b8990;font-size:11px}
 footer b{font:16px Georgia;color:var(--rose)}
 @media(max-width:500px){main{padding:18px 10px 35px}#stage{height:390px}.vtop span{font-size:10px}}
@@ -70,6 +80,21 @@ footer b{font:16px Georgia;color:var(--rose)}
 <input id="weightRange" type="range" min="35" max="100" step="1" value="55">
 <div class="rangeEnds"><span>35 kg</span><span>100 kg</span></div>
 </div>
+</div>
+
+<div class="sizePanel" aria-labelledby="sizeHeading">
+ <h2 id="sizeHeading">Find your recommended size</h2>
+ <p class="clothingHint">Enter your body measurements in centimetres. Height and weight alone are not used to guess clothing size.</p>
+ <div class="measureGrid">
+  <label>Bust (cm)<input id="bustInput" type="number" min="60" max="150" placeholder="e.g.  bust"></label>
+  <label>Waist (cm)<input id="waistInput" type="number" min="45" max="140" placeholder="e.g.  waist"></label>
+  <label>Hips (cm)<input id="hipInput" type="number" min="65" max="160" placeholder="e.g.  hips"></label>
+ </div>
+ <div class="sizeResult" id="sizeResult" aria-live="polite">
+  <strong>Enter your measurements</strong>
+  <span>Add bust, waist and hips to see your suggested size.</span>
+ </div>
+ <p class="sizeNote">Starter size guide only — provisional until RoseMmoon’s actual garment measurements and size chart are added. For the best fit, compare each garment’s own chart.</p>
 </div>
 
 <div class="clothingTypes">
@@ -167,6 +192,41 @@ function updateModel(){
   el.setAttribute('src',nextUrl);
  },650);
 }
+// Provisional RoseMmoon starter chart (cm). Replace with the brand's measured garment chart.
+const sizeChart=[
+ {size:'XS',bust:[78,82],waist:[60,64],hips:[86,90]},
+ {size:'S',bust:[83,87],waist:[65,69],hips:[91,95]},
+ {size:'M',bust:[88,92],waist:[70,74],hips:[96,100]},
+ {size:'L',bust:[93,99],waist:[75,81],hips:[101,107]},
+ {size:'XL',bust:[100,107],waist:[82,89],hips:[108,115]},
+ {size:'XXL',bust:[108,116],waist:[90,98],hips:[116,124]}
+];
+function recommendSize(){
+ const bust=Number($('bustInput').value), waist=Number($('waistInput').value), hips=Number($('hipInput').value);
+ const fields=[['bust',bust],['waist',waist],['hips',hips]];
+ const result=$('sizeResult');
+ if(fields.some(([key,value])=>!Number.isFinite(value)||value<=0)){
+  result.innerHTML='<strong>Enter all three measurements</strong><span>Measure around the fullest part of your bust and hips, and the narrowest part of your waist.</span>';
+  return;
+ }
+ const type=document.querySelector('.type.active')?.dataset.type||'Silk Blouse';
+ const keys=type==='Oversized Tee'?['bust']:type==='Silk Blouse'?['bust','waist']:['bust','waist','hips'];
+ const ranked=sizeChart.map(row=>{
+  let score=0, outside=0;
+  keys.forEach(key=>{
+   const value=key==='bust'?bust:key==='waist'?waist:hips;
+   const [lo,hi]=row[key],mid=(lo+hi)/2,half=(hi-lo)/2||1;
+   const delta=Math.abs(value-mid)/half;
+   score+=delta;
+   if(value<lo||value>hi)outside++;
+  });
+  return {...row,score:score/keys.length,outside};
+ }).sort((a,b)=>a.outside-b.outside||a.score-b.score);
+ const best=ranked[0];
+ const fit=best.outside===0?'Within the starter chart range':best.score<1.8?'Closest available size — check the garment measurements':'Measurements fall outside the starter chart; consider custom sizing or a larger/smaller range.';
+ result.innerHTML='<strong>Suggested size: '+best.size+'</strong><span>'+fit+'. Based on '+keys.join(', ')+'. If you are between sizes, choose the larger size for a relaxed fit.</span>';
+}
+['bustInput','waistInput','hipInput'].forEach(id=>$(id).addEventListener('input',recommendSize));
 $('heightRange').addEventListener('input',updateModel);
 $('weightRange').addEventListener('input',updateModel);
 document.querySelectorAll('.type').forEach(button=>{
@@ -175,6 +235,7 @@ document.querySelectorAll('.type').forEach(button=>{
   button.classList.add('active');
   $('selectedType').textContent=button.dataset.type;
   updateModel();
+  recommendSize();
  });
 });
 updateModel();
