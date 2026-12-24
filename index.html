@@ -115,26 +115,19 @@ function updateModel(){
   height:norm(inches*2.54,145,180),
   weight:norm(kg,35,100),
   gender:0,
-  age:0.35,
+  age:0.5,
   muscle:0.45,
   proportions:0.85,
-  african:0,
-  asian:1,
-  caucasian:0,
+  // Let the new Flight Attendant preset supply a different complete face identity.
   skin:'auto',
   skinTint:'#f6e8df',
-  eyes:'darkbrown',
-
-  hair:'long01',
-  hairTint:'#171318',
-  eyelashes:'eyelashes02',
-  makeup:0.12,
+  makeup:0.18,
   attractiveness:1,
   expression:'happy',
   ...selectedClothes()
  };
  // Ara's documented character-file shape is { preset, newFace, params }.
- const character={preset:'The Female Executive',newFace:1,params};
+ const character={preset:'The Flight Attendant',newFace:1,params};
  const request=++renderRequest;
  clearTimeout(updateTimer);
  updateTimer=setTimeout(()=>{
