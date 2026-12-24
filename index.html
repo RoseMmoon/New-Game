@@ -115,7 +115,7 @@ function updateModel(){
   height:norm(inches*2.54,145,180),
   weight:norm(kg,35,100),
   gender:0,
-  age:0.28,
+  age:0.35,
   muscle:0.45,
   proportions:0.85,
   african:0,
@@ -124,17 +124,17 @@ function updateModel(){
   skin:'auto',
   skinTint:'#f6e8df',
   eyes:'darkbrown',
-  eyebrows:'eyebrow003',
+
   hair:'long01',
   hairTint:'#171318',
   eyelashes:'eyelashes02',
-  makeup:0.16,
-  attractiveness:0.95,
+  makeup:0.12,
+  attractiveness:1,
   expression:'happy',
   ...selectedClothes()
  };
  // Ara's documented character-file shape is { preset, newFace, params }.
- const character={preset:'The Bride',newFace:7,params};
+ const character={preset:'The Female Executive',params};
  const request=++renderRequest;
  clearTimeout(updateTimer);
  updateTimer=setTimeout(()=>{
