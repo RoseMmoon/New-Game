@@ -126,7 +126,16 @@ function updateModel(){
   skinTint:'#fff7f2',
   makeup:0.32,
   attractiveness:1,
-  expression:'happy',
+  // Keep the mouth small, closed and naturally proportioned (no exaggerated lips or wide shape).
+  modifiers:{
+   'mouth/mouth-scale-horiz':-0.18,
+   'mouth/mouth-scale-vert':-0.12,
+   'mouth/mouth-upperlip-volume':-0.15,
+   'mouth/mouth-lowerlip-volume':-0.12,
+   'mouth/mouth-cupidsbow':0,
+   'mouth/mouth-angles':0
+  },
+  expression:'neutral',
   ...selectedClothes()
  };
  // Ara's documented character-file shape is { preset, newFace, params }.
