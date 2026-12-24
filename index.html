@@ -56,7 +56,7 @@ footer b{font:16px Georgia;color:var(--rose)}
 <section class="intro"><small>VIRTUAL FITTING STUDIO</small><h1>Find your perfect fit</h1><p>Adjust the model using only height and weight.</p></section>
 <section class="panel">
 <div class="vtop"><strong>3D fitting model</strong><span>Drag to rotate · pinch to zoom</span></div>
-<div id="stage"><ara-character preset="The Female Executive" animation="idle" detail="high" zoom background="#fff3f7"></ara-character></div>
+<div id="stage"><ara-character preset="The Bride" animation="idle" expression="happy" detail="high" zoom background="#fff3f7"></ara-character></div>
 <div id="modelStatus" role="status" aria-live="polite" style="padding:8px 14px;text-align:center;font-size:11px;color:#8b7881;background:#fffafd">Loading 3D model…</div>
 <div class="controls">
 <h2>Adjust your model</h2>
@@ -130,19 +130,14 @@ function updateModel(){
   hair:'long01',
   hairTint:'#3b2630',
   eyelashes:'eyelashes04',
-  makeup:0.38,
+  makeup:0.22,
   lipstick:'pink',
   eyeMakeup:'soft',
-  attractiveness:0.85,
+  attractiveness:0.95,
   expression:'happy',
-  modifiers:{
-   'eyes/eye-scale':0.22,
-   'head/head-round':0.18,
-   'mouth/mouth-scale-vert':0.08
-  },
   ...selectedClothes()
  };
- const character={kind:'ara-character',version:1,preset:'The Female Executive',newFace:8,params};
+ const character={kind:'ara-character',version:1,preset:'The Bride',newFace:8,params};
  clearTimeout(updateTimer);
  updateTimer=setTimeout(()=>{
   const el=document.querySelector('#stage ara-character');
