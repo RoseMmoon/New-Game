@@ -97,21 +97,15 @@ function selectedClothes(){
  const type=document.querySelector('.type.active')?.dataset.type||'Silk Blouse';
  // IDs and slots below are taken directly from Ara's current GARMENTS registry.
  const looks={
-  'Silk Blouse':{outfit:'none',top:'silk_blouse',jacket:'none',bottom:'suit_trousers',shoes:'heels',accessories:[],
-   garmentStyles:{silk_blouse:{pattern:'satin',color:'#f2b9cc'},suit_trousers:{pattern:'suiting',color:'#343044'}}},
-  'Oversized Tee':{outfit:'none',top:'oversized_tee',jacket:'none',bottom:'baggy_jeans',shoes:'sneakers',accessories:[],
-   garmentStyles:{oversized_tee:{pattern:'jersey',color:'#fff0f5'},baggy_jeans:{pattern:'denim',color:'#52749a'}}},
-  'Cocktail Dress':{outfit:'none',top:'cocktail_dress',jacket:'none',bottom:'none',shoes:'heels',accessories:[],
-   garmentStyles:{cocktail_dress:{pattern:'satin',color:'#d98eae'},heels:{pattern:'nappa',color:'#343044'}}},
-  'Halter Dress':{outfit:'toigo_halter_dress_with_fluted_skirt',top:'none',jacket:'none',bottom:'none',shoes:'heels',accessories:[],
-   garmentStyles:{heels:{pattern:'patent',color:'#343044'}}},
-  'Wedding Gown':{outfit:'set_wedding_gown',top:'none',jacket:'none',bottom:'none',shoes:'heels',accessories:['bridal_veil','pearl_necklace'],
-   garmentStyles:{heels:{pattern:'nappa',color:'#efe7d8'}}},
-  'Suit Jacket':{outfit:'none',top:'silk_blouse',jacket:'suit_jacket',bottom:'suit_trousers',shoes:'heels',accessories:[],
-   garmentStyles:{silk_blouse:{pattern:'satin',color:'#fff0f5'},suit_jacket:{pattern:'suiting',color:'#d98eae'},suit_trousers:{pattern:'suiting',color:'#343044'}}}
+  'Silk Blouse':{outfit:'none',top:'silk_blouse',jacket:'none',bottom:'suit_trousers',shoes:'heels',accessories:[]},
+  'Oversized Tee':{outfit:'none',top:'oversized_tee',jacket:'none',bottom:'baggy_jeans',shoes:'sneakers',accessories:[]},
+  'Cocktail Dress':{outfit:'none',top:'cocktail_dress',jacket:'none',bottom:'none',shoes:'heels',accessories:[]},
+  'Halter Dress':{outfit:'toigo_halter_dress_with_fluted_skirt',top:'none',jacket:'none',bottom:'none',shoes:'heels',accessories:[]},
+  'Wedding Gown':{outfit:'set_wedding_gown',top:'none',jacket:'none',bottom:'none',shoes:'heels',accessories:[]}
  };
  return looks[type]||looks['Silk Blouse'];
 }
+let renderRequest=0;
 function updateModel(){
  const inches=Number($('heightRange').value);
  const kg=Number($('weightRange').value);
@@ -120,9 +114,10 @@ function updateModel(){
  const params={
   height:norm(inches*2.54,145,180),
   weight:norm(kg,35,100),
-  // Explicit adult female + Asian heritage. Let Ara select its matching photo skin.
   gender:0,
   age:0.5,
+  muscle:0.45,
+  proportions:0.85,
   african:0,
   asian:1,
   caucasian:0,
@@ -134,38 +129,37 @@ function updateModel(){
   hairTint:'#171318',
   eyelashes:'eyelashes02',
   makeup:0.08,
-  lipstick:'pink',
-  eyeMakeup:'soft',
   attractiveness:0.82,
   expression:'happy',
   ...selectedClothes()
  };
- const character={kind:'ara-character',version:1,preset:'The Bride',newFace:21,params};
+ // Ara's documented character-file shape is { preset, newFace, params }.
+ const character={preset:'The Bride',newFace:21,params};
+ const request=++renderRequest;
  clearTimeout(updateTimer);
  updateTimer=setTimeout(()=>{
   const el=document.querySelector('#stage ara-character');
   if(!el)return;
-  $('modelStatus').textContent='Changing outfit…';
+  $('modelStatus').textContent='Loading model…';
   const blob=new Blob([JSON.stringify(character)],{type:'application/json'});
   const nextUrl=URL.createObjectURL(blob);
   const oldUrl=modelUrl;
   el.addEventListener('load',()=>{
-   if(modelUrl!==nextUrl)return;
+   if(request!==renderRequest){URL.revokeObjectURL(nextUrl);return;}
+   modelUrl=nextUrl;
    if(oldUrl)URL.revokeObjectURL(oldUrl);
-   $('modelStatus').textContent='Outfit ready';
+   $('modelStatus').textContent='3D model ready';
   },{once:true});
   el.addEventListener('error',event=>{
-   if(modelUrl!==nextUrl){URL.revokeObjectURL(nextUrl);return}
-   modelUrl=oldUrl;
+   if(request!==renderRequest){URL.revokeObjectURL(nextUrl);return;}
    URL.revokeObjectURL(nextUrl);
+   $('modelStatus').textContent='Could not load this model. The previous model will be restored.';
+   console.error('RoseMmoon model error:',event.detail?.message||event);
    if(oldUrl)el.setAttribute('src',oldUrl);
    else el.removeAttribute('src');
-   $('modelStatus').textContent='This clothing option is not available in the 3D library. The previous look has been kept.';
-   console.error('RoseMmoon model error:',event.detail?.message||event);
   },{once:true});
-  modelUrl=nextUrl;
   el.setAttribute('src',nextUrl);
- },400);
+ },650);
 }
 $('heightRange').addEventListener('input',updateModel);
 $('weightRange').addEventListener('input',updateModel);
