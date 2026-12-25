@@ -105,10 +105,6 @@ footer b{font:16px Georgia;color:var(--rose)}
 }
 
 
-.posePicker{display:flex;align-items:center;gap:9px;padding:5px 10px;background:#fff;border-top:1px solid var(--line)}
-.posePicker label{font-size:11px;color:var(--rose);font-weight:700;white-space:nowrap}
-.posePicker select{flex:1;min-width:0;padding:6px 8px;border:1px solid #e8cfda;border-radius:8px;background:#fff9fb;color:var(--ink);font-size:11px}
-@media(max-width:600px){.posePicker{padding:3px 8px;gap:6px}.posePicker label{font-size:9px}.posePicker select{padding:4px 6px;font-size:9px}}
 
 /* Phone: keep the complete fitting studio inside the visible screen. */
 @media(max-width:600px){
@@ -182,24 +178,7 @@ footer b{font:16px Georgia;color:var(--rose)}
 <div class="vtop"><strong>3D fitting model</strong><span>Drag to rotate · pinch to zoom</span></div>
 <div id="stage"><ara-character preset="Teen" animation="idle" expression="neutral" detail="high" zoom background="#fff3f7"></ara-character></div>
 <div id="modelStatus" role="status" aria-live="polite" style="padding:8px 14px;text-align:center;font-size:11px;color:#8b7881;background:#fffafd">Loading 3D model…</div>
-
-<div class="posePicker" aria-label="Choose a model pose">
- <label for="poseSelect">Change pose</label>
- <select id="poseSelect">
-  <option value="idle">1. Standing straight</option>
-  <option value="model_walk">2. Fashion runway walk</option>
-  <option value="wave">3. Wave</option>
-  <option value="cheer">4. Hands raised</option>
-  <option value="clap">5. Clap</option>
-  <option value="dance_groove">6. Dance groove</option>
-  <option value="dance_party_bounce">7. Dance party</option>
-  <option value="talk_gestures">8. Talk with gestures</option>
-  <option value="look_around">9. Look around</option>
-  <option value="lean_on_wall">10. Leaning pose</option>
-  <option value="bow">11. Bow</option>
-  <option value="take_picture">12. Camera pose</option>
- </select>
-</div><div class="controls">
+<div class="controls">
 <h2>Adjust your model</h2>
 <div class="rangeControl">
 <div class="rangeHead"><label for="heightRange">Height</label><strong id="heightValue">5 ft 3 in</strong></div>
@@ -326,10 +305,6 @@ function recommendSize(){
  if(weightKg>=76) note+=' Your weight places you in the largest starter size range.';
  $('sizeResult').innerHTML='<strong>Estimated size: '+size+'</strong><span>'+note+' This is an approximate guide; actual fit depends on body shape and each garment’s measurements.</span>';
 }
-$('poseSelect').addEventListener('change',()=>{
- const el=document.querySelector('#stage ara-character');
- if(el) el.setAttribute('animation',$('poseSelect').value);
-});
 $('heightRange').addEventListener('input',()=>{updateModel();recommendSize();});
 $('weightRange').addEventListener('input',()=>{updateModel();recommendSize();});
 document.querySelectorAll('.type').forEach(button=>{
