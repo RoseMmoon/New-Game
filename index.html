@@ -57,6 +57,52 @@ footer{text-align:center;padding:20px;color:#9b8990;font-size:11px}
 footer b{font:16px Georgia;color:var(--rose)}
 @media(max-width:500px){main{padding:18px 10px 35px}#stage{height:390px}.vtop span{font-size:10px}}
 
+
+/* Compact first-screen layout so customers can see the recommendation,
+   model controls and clothing choices with minimal scrolling. */
+@media(max-width:600px){
+ header{padding:9px 5%}
+ .brand{font-size:22px}
+ .brand small{font-size:8px;margin-top:2px}
+ main{padding:8px 9px 12px}
+ .intro{margin-bottom:9px}
+ .intro small{font-size:9px;letter-spacing:1.5px}
+ .intro h1{font-size:26px;margin:4px}
+ .intro p{font-size:11px;margin:4px 0;line-height:1.3}
+ .panel{border-radius:14px}
+ .sizePanel{padding:10px 12px}
+ .sizePanel h2{font-size:16px;margin:0 0 3px}
+ .sizePanel .clothingHint{font-size:10px;margin:0 0 5px}
+ .sizeResult{margin-top:5px;padding:7px 9px;gap:2px}
+ .sizeResult strong{font-size:18px}
+ .sizeResult span{font-size:10px;line-height:1.25}
+ .sizeNote{font-size:9px;line-height:1.2;margin:4px 0 0}
+ .vtop{padding:8px 12px}
+ .vtop strong{font-size:16px}
+ .vtop span{font-size:9px}
+ #stage{height:clamp(215px,34svh,285px)}
+ #modelStatus{padding:4px 8px!important;font-size:9px!important}
+ .controls{padding:9px 12px 10px}
+ .controls h2{font-size:16px;margin:0 0 6px}
+ .rangeControl{margin:0 0 7px}
+ .rangeHead{margin-bottom:1px}
+ label{font-size:11px}
+ .rangeHead strong{font-size:12px}
+ input[type=range]{height:20px}
+ .rangeEnds{font-size:9px}
+ .clothingTypes{padding:10px 12px}
+ .clothingTypes h2{font-size:16px;margin:0 0 2px}
+ .clothingHint{font-size:10px;margin:0 0 6px}
+ .typeGrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+ .type{min-height:34px;padding:6px 4px;font-size:10px;border-radius:8px}
+ .selectedType{font-size:10px;margin-top:5px}
+ footer{display:none}
+}
+@media(max-height:740px) and (max-width:600px){
+ #stage{height:205px}
+ .intro h1{font-size:23px}
+ .sizeNote{display:none}
+}
 </style>
 </head>
 <body>
