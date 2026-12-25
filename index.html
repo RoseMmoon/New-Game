@@ -19,13 +19,6 @@ main{max-width:760px;margin:auto;padding:25px 14px 45px}
 .intro h1{font:clamp(30px,6vw,42px) Georgia;margin:8px}
 .intro p{font-size:13px;line-height:1.5;color:var(--muted)}
 .panel{background:white;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 9px 28px #70445a0a}
-.sizeChooser{padding:16px 17px 13px;background:#fff;border-bottom:1px solid var(--line)}
-.sizeChooserHead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:11px}
-.sizeChooserHead strong{font:19px Georgia;color:var(--rose)}
-.sizeChooserHead span{font-size:11px;color:var(--muted)}
-.sizeOptions{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
-.sizeOption{min-width:0;padding:10px 2px;border:1px solid #ead5df;border-radius:10px;background:#fff9fb;color:var(--rose);font-size:13px;font-weight:700;cursor:pointer}
-.sizeOption.active{background:#f1dce6;border-color:#bd7895;box-shadow:inset 0 0 0 1px #bd7895}
 .vtop{padding:15px 17px;display:flex;justify-content:space-between;align-items:center}
 .vtop strong{font:20px Georgia;color:var(--rose)}
 .vtop span{font-size:11px;color:var(--muted)}
@@ -50,7 +43,7 @@ input[type=range]{width:100%;height:27px;padding:0;border:0;background:transpare
 .type.active{background:#f7e6ee;border-color:#c889a3;box-shadow:inset 0 0 0 1px #c889a3}
 .selectedType{font-size:12px;color:var(--muted);margin-top:12px}
 .selectedType strong{color:var(--rose)}
-.sizePanel{padding:18px;background:#fff;border-top:1px solid var(--line)}
+.sizePanel{padding:18px;background:#fff;border-bottom:1px solid var(--line)}
 .sizePanel h2{font:19px Georgia;color:var(--rose);margin:0 0 7px}
 .measureGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
 .measureGrid label{display:block;font-size:12px;color:var(--muted)}
@@ -72,17 +65,16 @@ footer b{font:16px Georgia;color:var(--rose)}
 <main>
 <section class="intro"><small>VIRTUAL FITTING STUDIO</small><h1>Find your perfect fit</h1><p>Adjust the model using only height and weight.</p></section>
 <section class="panel">
-<div class="sizeChooser" aria-label="Choose clothing size">
- <div class="sizeChooserHead"><strong>Choose your size</strong><span id="chosenSizeLabel">Recommended: M</span></div>
- <div class="sizeOptions" id="sizeOptions">
-  <button type="button" class="sizeOption" data-size="XS">XS</button>
-  <button type="button" class="sizeOption" data-size="S">S</button>
-  <button type="button" class="sizeOption active" data-size="M" aria-pressed="true">M</button>
-  <button type="button" class="sizeOption" data-size="L">L</button>
-  <button type="button" class="sizeOption" data-size="XL">XL</button>
-  <button type="button" class="sizeOption" data-size="XXL">XXL</button>
+<div class="sizePanel" aria-labelledby="sizeHeading">
+ <h2 id="sizeHeading">Your estimated clothing size</h2>
+ <p class="clothingHint">Your recommendation updates automatically using your height and weight.</p>
+ <div class="sizeResult" id="sizeResult" aria-live="polite">
+  <strong>Estimated size: M</strong>
+  <span>Change the height and weight sliders above to update your estimate.</span>
  </div>
+ <p class="sizeNote">Height and weight can only give a rough estimate, not a guaranteed clothing fit. Body shape and each garment’s cut can change the size you need.</p>
 </div>
+
 <div class="vtop"><strong>3D fitting model</strong><span>Drag to rotate · pinch to zoom</span></div>
 <div id="stage"><ara-character preset="Teen" animation="idle" expression="neutral" detail="high" zoom background="#fff3f7"></ara-character></div>
 <div id="modelStatus" role="status" aria-live="polite" style="padding:8px 14px;text-align:center;font-size:11px;color:#8b7881;background:#fffafd">Loading 3D model…</div>
@@ -98,16 +90,6 @@ footer b{font:16px Georgia;color:var(--rose)}
 <input id="weightRange" type="range" min="35" max="100" step="1" value="55">
 <div class="rangeEnds"><span>35 kg</span><span>100 kg</span></div>
 </div>
-</div>
-
-<div class="sizePanel" aria-labelledby="sizeHeading">
- <h2 id="sizeHeading">Your estimated clothing size</h2>
- <p class="clothingHint">Your recommendation updates automatically using your height and weight.</p>
- <div class="sizeResult" id="sizeResult" aria-live="polite">
-  <strong>Estimated size: M</strong>
-  <span>Change the height and weight sliders above to update your estimate.</span>
- </div>
- <p class="sizeNote">Height and weight can only give a rough estimate, not a guaranteed clothing fit. Body shape and each garment’s cut can change the size you need.</p>
 </div>
 
 <div class="clothingTypes">
@@ -131,8 +113,6 @@ const $=id=>document.getElementById(id);
 const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
 const norm=(v,min,max)=>clamp((v-min)/(max-min),0,1);
 let updateTimer=null,modelUrl=null;
-let selectedSizeOverride=null;
-const sizeModelWeights={XS:39,S:46,M:53,L:62,XL:71,XXL:86};
 function selectedClothes(){
  const type=document.querySelector('.type.active')?.dataset.type||'Silk Blouse';
  // IDs and slots below are taken directly from Ara's current GARMENTS registry.
@@ -153,7 +133,7 @@ function updateModel(){
  $('weightValue').textContent=kg+' kg';
  const params={
   height:norm(inches*2.54,145,180),
-  weight:norm(selectedSizeOverride?sizeModelWeights[selectedSizeOverride]:kg,35,100),
+  weight:norm(kg,35,100),
   gender:0,
   age:0.4107142857,
   muscle:0.45,
@@ -219,31 +199,14 @@ function recommendSize(){
  else if(heightCm>=170) heightAdjustment=1;
  index=Math.min(sizes.length-1,index+heightAdjustment);
  const size=sizes[index];
- if(!selectedSizeOverride) setSizeSelection(size,true);
- $('chosenSizeLabel').textContent='Recommended: '+size;
  let note='Weight guides the size estimate, with an adjustment for taller height and clothing length.';
  if(heightAdjustment===1) note+=' One size added for extra length.';
  if(heightAdjustment===2) note+=' Two sizes added for extra length.';
  if(weightKg>=76) note+=' Your weight places you in the largest starter size range.';
  $('sizeResult').innerHTML='<strong>Estimated size: '+size+'</strong><span>'+note+' This is an approximate guide; actual fit depends on body shape and each garment’s measurements.</span>';
 }
-function setSizeSelection(size,isRecommended=false){
- document.querySelectorAll('.sizeOption').forEach(button=>{
-  const active=button.dataset.size===size;
-  button.classList.toggle('active',active);
-  button.setAttribute('aria-pressed',String(active));
- });
- $('chosenSizeLabel').textContent=(isRecommended?'Recommended: ':'Selected: ')+size;
-}
-document.querySelectorAll('.sizeOption').forEach(button=>{
- button.addEventListener('click',()=>{
-  selectedSizeOverride=button.dataset.size;
-  setSizeSelection(selectedSizeOverride,false);
-  updateModel();
- });
-});
-$('heightRange').addEventListener('input',()=>{selectedSizeOverride=null;updateModel();recommendSize();});
-$('weightRange').addEventListener('input',()=>{selectedSizeOverride=null;updateModel();recommendSize();});
+$('heightRange').addEventListener('input',()=>{updateModel();recommendSize();});
+$('weightRange').addEventListener('input',()=>{updateModel();recommendSize();});
 document.querySelectorAll('.type').forEach(button=>{
  button.addEventListener('click',()=>{
   document.querySelectorAll('.type').forEach(item=>item.classList.remove('active'));
